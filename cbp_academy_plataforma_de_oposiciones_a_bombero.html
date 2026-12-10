@@ -83,6 +83,16 @@
         input[type="range"] {
             accent-color: #ef4444;
         }
+        [data-order-key] {
+            cursor: grab;
+        }
+        [data-order-key].dragging {
+            opacity: 0.4;
+        }
+        [data-order-key].drag-over {
+            outline: 2px dashed #ef4444;
+            outline-offset: 2px;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col md:flex-row bg-slate-950 text-slate-100 antialiased selection:bg-red-500 selection:text-white">
@@ -201,8 +211,8 @@
             </div>
 
             <!-- Tarjetas KPI -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="glass-card rounded-2xl p-5">
+            <div id="dashboard-kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass-card rounded-2xl p-5" data-order-key="kpi-avg" title="Arrastra para reordenar">
                     <div class="flex items-center justify-between mb-3">
                         <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Nota Media Oficial</span>
                         <div class="w-9 h-9 rounded-lg bg-red-500/15 text-red-400 flex items-center justify-center">
@@ -216,7 +226,7 @@
                     <p class="text-xs text-emerald-400 mt-2">Sobre 10 con penalización</p>
                 </div>
 
-                <div class="glass-card rounded-2xl p-5">
+                <div class="glass-card rounded-2xl p-5" data-order-key="kpi-tests" title="Arrastra para reordenar">
                     <div class="flex items-center justify-between mb-3">
                         <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tests Completados</span>
                         <div class="w-9 h-9 rounded-lg bg-orange-500/15 text-orange-400 flex items-center justify-center">
@@ -230,7 +240,7 @@
                     <p class="text-xs text-slate-400 mt-2">Banco CBP: <span id="kpi-total-bank" class="text-white font-semibold">0</span> preguntas</p>
                 </div>
 
-                <div class="glass-card rounded-2xl p-5">
+                <div class="glass-card rounded-2xl p-5" data-order-key="kpi-failed" title="Arrastra para reordenar">
                     <div class="flex items-center justify-between mb-3">
                         <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Banco de Fallos</span>
                         <div class="w-9 h-9 rounded-lg bg-red-500/15 text-red-400 flex items-center justify-center">
@@ -246,7 +256,7 @@
                     </button>
                 </div>
 
-                <div class="glass-card rounded-2xl p-5">
+                <div class="glass-card rounded-2xl p-5" data-order-key="kpi-streak" title="Arrastra para reordenar">
                     <div class="flex items-center justify-between mb-3">
                         <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Racha de Estudio</span>
                         <div class="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center">
@@ -268,7 +278,7 @@
                     <div class="flex items-center justify-between mb-5">
                         <div>
                             <h2 class="text-lg font-bold text-white">Bloques Temáticos CBP Academy</h2>
-                            <p class="text-xs text-slate-400">Selecciona un bloque específico para entrenar preguntas y medir tu dominio</p>
+                            <p class="text-xs text-slate-400">Selecciona un bloque para entrenar o arrástralo con el ratón para cambiar el orden</p>
                         </div>
                         <button onclick="switchTab('question-bank')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition">
                             + Añadir preguntas
@@ -669,7 +679,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
                     <div>
                         <h3 class="text-lg font-bold text-white">Base de Datos de Preguntas (<span id="bank-count-label">0</span>)</h3>
-                        <p class="text-xs text-slate-400">Filtra por bloque temático o busca términos clave</p>
+                        <p class="text-xs text-slate-400">Filtra por bloque temático, busca términos clave o arrastra para reordenar</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
                         <select id="bank-filter-block" onchange="renderQuestionBankList()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-500">
@@ -1444,6 +1454,65 @@
         }
 
         // =========================================================================
+        // 2.b REORDENAR CON EL RATÓN (TARJETAS, BLOQUES Y PREGUNTAS)
+        // =========================================================================
+        function readSavedOrder(key) {
+            try { return JSON.parse(localStorage.getItem(key)) || []; } catch (e) { return []; }
+        }
+
+        function makeSortable(container, storageKey, onOrderChange) {
+            if (!container) return;
+            Array.from(container.children).forEach(el => { el.draggable = true; });
+            if (container.dataset.sortableReady === '1') return;
+            container.dataset.sortableReady = '1';
+
+            let dragged = null;
+
+            container.addEventListener('dragstart', (e) => {
+                const item = e.target.closest('[data-order-key]');
+                if (!item || item.parentElement !== container) return;
+                dragged = item;
+                item.classList.add('dragging');
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/plain', item.dataset.orderKey);
+            });
+
+            container.addEventListener('dragover', (e) => {
+                if (!dragged) return;
+                e.preventDefault();
+                const target = e.target.closest('[data-order-key]');
+                container.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+                if (!target || target === dragged || target.parentElement !== container) return;
+                target.classList.add('drag-over');
+                const rect = target.getBoundingClientRect();
+                const after = (e.clientY - rect.top) > rect.height / 2;
+                container.insertBefore(dragged, after ? target.nextSibling : target);
+            });
+
+            container.addEventListener('drop', (e) => { if (dragged) e.preventDefault(); });
+
+            container.addEventListener('dragend', () => {
+                if (!dragged) return;
+                dragged.classList.remove('dragging');
+                dragged = null;
+                container.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+                const order = Array.from(container.children).map(el => el.dataset.orderKey).filter(Boolean);
+                try { localStorage.setItem(storageKey, JSON.stringify(order)); } catch (e) { console.error(e); }
+                if (onOrderChange) onOrderChange(order);
+            });
+        }
+
+        function initDashboardCardSorting() {
+            const kpiGrid = document.getElementById('dashboard-kpi-grid');
+            if (!kpiGrid) return;
+            readSavedOrder('cbp_academy_kpi_order').forEach(key => {
+                const card = kpiGrid.querySelector(`[data-order-key="${key}"]`);
+                if (card) kpiGrid.appendChild(card);
+            });
+            makeSortable(kpiGrid, 'cbp_academy_kpi_order');
+        }
+
+        // =========================================================================
         // 3. UTILIDADES UI (TOAST, SONIDO Y MODAL DE CONFIRMACIÓN)
         // =========================================================================
         function playAlertBeep() {
@@ -1593,10 +1662,19 @@
             const blocksGrid = document.getElementById('dashboard-blocks-grid');
             blocksGrid.innerHTML = '';
 
-            Object.entries(blocksMap).forEach(([blockName, stats]) => {
+            const savedBlockOrder = readSavedOrder('cbp_academy_block_order');
+            const orderedBlocks = Object.entries(blocksMap).sort((a, b) => {
+                const posA = savedBlockOrder.indexOf(a[0]);
+                const posB = savedBlockOrder.indexOf(b[0]);
+                return (posA === -1 ? 999 : posA) - (posB === -1 ? 999 : posB);
+            });
+
+            orderedBlocks.forEach(([blockName, stats]) => {
                 const masteryPct = Math.max(0, Math.round(((stats.total - stats.failed) / stats.total) * 100));
                 const card = document.createElement('div');
                 card.className = 'p-4 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-red-500/50 transition flex flex-col justify-between gap-3 group';
+                card.dataset.orderKey = blockName;
+                card.title = 'Arrastra para reordenar';
                 card.innerHTML = `
                     <div class="flex items-start justify-between gap-2">
                         <div class="min-w-0">
@@ -1619,6 +1697,7 @@
                 `;
                 blocksGrid.appendChild(card);
             });
+            makeSortable(blocksGrid, 'cbp_academy_block_order');
 
             // Historial reciente
             const historyList = document.getElementById('recent-history-list');
@@ -2290,6 +2369,8 @@ Construcción y CTE DB-SI | ¿Cuál es la resistencia al fuego mínima exigida a
             filtered.forEach(q => {
                 const div = document.createElement('div');
                 div.className = 'p-4 rounded-xl bg-slate-900/90 border border-slate-800 flex items-start justify-between gap-4';
+                div.dataset.orderKey = q.id;
+                div.title = 'Arrastra para reordenar';
                 div.innerHTML = `
                     <div class="space-y-1.5 min-w-0">
                         <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded bg-red-500/15 text-red-400">${q.block}</span>
@@ -2301,6 +2382,13 @@ Construcción y CTE DB-SI | ¿Cuál es la resistencia al fuego mínima exigida a
                     </button>
                 `;
                 listEl.appendChild(div);
+            });
+            makeSortable(listEl, 'cbp_academy_question_order', (order) => {
+                const visibleIds = new Set(order);
+                const byId = new Map(state.questions.map(q => [q.id, q]));
+                let next = 0;
+                state.questions = state.questions.map(q => visibleIds.has(q.id) ? byId.get(order[next++]) : q);
+                saveState();
             });
         }
 
@@ -2527,6 +2615,7 @@ Construcción y CTE DB-SI | ¿Cuál es la resistencia al fuego mínima exigida a
             calculatePhysicalScore();
             calculateHydraulics();
             renderSyllabusChecklist();
+            initDashboardCardSorting();
         });
     </script>
 </body>
