@@ -1,0 +1,2533 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBP ACADEMY — Preparación Integral de Oposiciones a Bombero</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        crimson: {
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                        },
+                        ember: {
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                        },
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#080c14',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #080c14;
+            color: #f1f5f9;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ef4444;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.65);
+        }
+        .tab-active {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.22), rgba(249, 115, 22, 0.1));
+            border-left: 3px solid #ef4444;
+            color: #f87171;
+        }
+        @media (max-width: 768px) {
+            .tab-active {
+                border-left: none;
+                border-bottom: 3px solid #ef4444;
+            }
+        }
+        input[type="range"] {
+            accent-color: #ef4444;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row bg-slate-950 text-slate-100 antialiased selection:bg-red-500 selection:text-white">
+
+    <!-- Notificación Toast (Sustituye a alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Modal de Confirmación Personalizado (Sustituye a confirm()) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-red-500/20 text-red-500 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                </div>
+                <h3 id="confirm-title" class="text-lg font-bold text-white">Confirmar acción</h3>
+            </div>
+            <p id="confirm-message" class="text-slate-300 text-sm mb-6 leading-relaxed">¿Estás seguro de continuar?</p>
+            <div class="flex justify-end gap-3">
+                <button id="confirm-cancel-btn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium transition">Cancelar</button>
+                <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white text-sm font-semibold shadow-lg shadow-red-500/20 transition">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra Lateral / Navegación Principal -->
+    <aside class="w-full md:w-72 bg-slate-900/95 border-b md:border-b-0 md:border-r border-slate-800 flex flex-col shrink-0 z-30">
+        <!-- Logo CBP ACADEMY -->
+        <div class="p-5 flex items-center justify-between md:justify-start gap-3 border-b border-slate-800/80">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-red-600 via-red-500 to-orange-500 flex items-center justify-center shadow-lg shadow-red-500/25 shrink-0">
+                    <!-- Escudo táctico con llama -->
+                    <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 16a3 3 0 003-3c0-1.6-1.2-2.7-2.2-4.1-.3-.4-.9-.4-1.2 0C10.5 10.3 9 11.4 9 13a3 3 0 003 3z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-xl tracking-tight text-white">CBP ACADEMY</span>
+                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-orange-400">Oposiciones a Bombero</span>
+                </div>
+            </div>
+            <div class="md:hidden flex items-center gap-2">
+                <span class="text-xs px-2.5 py-1 rounded-full bg-red-500/15 text-red-400 border border-red-500/30 font-semibold" id="mobile-streak">🔥 7 días</span>
+            </div>
+        </div>
+
+        <!-- Menú de Navegación -->
+        <nav class="flex md:flex-col overflow-x-auto md:overflow-visible p-2 md:p-4 gap-1.5 flex-1">
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn tab-active flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition whitespace-nowrap">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                <span>Panel Principal</span>
+            </button>
+
+            <button onclick="switchTab('test-platform')" id="nav-test-platform" class="nav-btn text-slate-400 hover:text-white hover:bg-slate-800/60 flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition whitespace-nowrap">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                <span>Plataforma de Test</span>
+                <span id="badge-failed-count" class="ml-auto hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/30">0</span>
+            </button>
+
+            <button onclick="switchTab('question-bank')" id="nav-question-bank" class="nav-btn text-slate-400 hover:text-white hover:bg-slate-800/60 flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition whitespace-nowrap">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                <span>Banco e Importador</span>
+            </button>
+
+            <button onclick="switchTab('baremo')" id="nav-baremo" class="nav-btn text-slate-400 hover:text-white hover:bg-slate-800/60 flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition whitespace-nowrap">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                <span>Físicas y Baremo</span>
+            </button>
+
+            <button onclick="switchTab('tools')" id="nav-tools" class="nav-btn text-slate-400 hover:text-white hover:bg-slate-800/60 flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition whitespace-nowrap">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Estudio e Hidráulica</span>
+            </button>
+        </nav>
+
+        <!-- Perfil / Objetivo Opositor (Desktop) -->
+        <div class="hidden md:block p-4 m-4 rounded-2xl bg-slate-850 border border-slate-800">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">CBP ACADEMY</span>
+                <span class="text-xs font-bold text-red-400">SPEIS / Consorcio</span>
+            </div>
+            <p class="text-sm font-semibold text-white mb-3">Bombero Conductor Esp.</p>
+            <div class="w-full bg-slate-800 rounded-full h-2 mb-1.5">
+                <div id="sidebar-progress-bar" class="bg-gradient-to-r from-red-500 to-orange-500 h-2 rounded-full transition-all duration-500" style="width: 45%"></div>
+            </div>
+            <div class="flex justify-between text-xs text-slate-400">
+                <span>Temario dominado</span>
+                <span id="sidebar-progress-text" class="text-slate-200 font-semibold">45%</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 1: PANEL PRINCIPAL (DASHBOARD)                                -->
+        <!-- ===================================================================== -->
+        <section id="tab-dashboard" class="space-y-6">
+            <!-- Cabecera CBP ACADEMY -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-slate-900 via-slate-900 to-red-950/35 border border-slate-800 rounded-2xl p-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 border border-red-500/30 text-red-400 text-xs font-semibold mb-2">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                        CBP ACADEMY • Preparación Integral de Oposiciones a Bombero
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Tu Centro Táctico de Alto Rendimiento</h1>
+                    <p class="text-slate-400 text-sm mt-1">Entrena temario oficial, simulacros con penalización real y baremo físico en un solo lugar.</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="startQuickSimulacro()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white font-semibold text-sm shadow-lg shadow-red-500/25 flex items-center gap-2 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Simulacro Rápido (15 preg.)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tarjetas KPI -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Nota Media Oficial</span>
+                        <div class="w-9 h-9 rounded-lg bg-red-500/15 text-red-400 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span id="kpi-avg-score" class="text-3xl font-extrabold text-white">0.00</span>
+                        <span class="text-xs text-slate-400">/ 10 pts</span>
+                    </div>
+                    <p class="text-xs text-emerald-400 mt-2">Sobre 10 con penalización</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tests Completados</span>
+                        <div class="w-9 h-9 rounded-lg bg-orange-500/15 text-orange-400 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span id="kpi-tests-done" class="text-3xl font-extrabold text-white">0</span>
+                        <span id="kpi-questions-answered" class="text-xs text-slate-400">(0 preg.)</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-2">Banco CBP: <span id="kpi-total-bank" class="text-white font-semibold">0</span> preguntas</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Banco de Fallos</span>
+                        <div class="w-9 h-9 rounded-lg bg-red-500/15 text-red-400 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span id="kpi-failed-questions" class="text-3xl font-extrabold text-white">0</span>
+                        <span class="text-xs text-slate-400">pendientes de repaso</span>
+                    </div>
+                    <button onclick="startFailedTest()" class="text-xs text-orange-400 hover:text-orange-300 font-semibold mt-2 inline-flex items-center gap-1">
+                        Repasar fallos ahora →
+                    </button>
+                </div>
+
+                <div class="glass-card rounded-2xl p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Racha de Estudio</span>
+                        <div class="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span id="kpi-streak" class="text-3xl font-extrabold text-white">7</span>
+                        <span class="text-xs text-slate-400">días consecutivos</span>
+                    </div>
+                    <p class="text-xs text-amber-400 mt-2">¡Disciplina de parque!</p>
+                </div>
+            </div>
+
+            <!-- Bloques Temáticos e Historial Reciente -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Acceso directo por Bloques Temáticos -->
+                <div class="lg:col-span-2 glass-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-5">
+                        <div>
+                            <h2 class="text-lg font-bold text-white">Bloques Temáticos CBP ACADEMY</h2>
+                            <p class="text-xs text-slate-400">Selecciona un bloque específico para entrenar preguntas y medir tu dominio</p>
+                        </div>
+                        <button onclick="switchTab('question-bank')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition">
+                            + Añadir preguntas
+                        </button>
+                    </div>
+                    <div id="dashboard-blocks-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- Renderizado dinámicamente por JS -->
+                    </div>
+                </div>
+
+                <!-- Últimos Resultados -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col">
+                    <h2 class="text-lg font-bold text-white mb-1">Intentos Recientes</h2>
+                    <p class="text-xs text-slate-400 mb-4">Tus últimas calificaciones y revisión</p>
+                    <div id="recent-history-list" class="space-y-3 flex-1 overflow-y-auto max-h-96 pr-1">
+                        <!-- Renderizado dinámicamente por JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 2: PLATAFORMA DE TEST Y SIMULACROS                            -->
+        <!-- ===================================================================== -->
+        <section id="tab-test-platform" class="hidden space-y-6">
+            
+            <!-- VISTA A: CONFIGURADOR DE EXAMEN -->
+            <div id="test-config-view" class="space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h1 class="text-2xl font-extrabold text-white">Plataforma de Test y Simulacros</h1>
+                        <p class="text-slate-400 text-sm">Configura tu entrenamiento con penalización real de oposición CBP ACADEMY</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Panel de Configuración -->
+                    <div class="lg:col-span-2 glass-card rounded-2xl p-6 space-y-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-200 mb-2">1. Modalidad de Entrenamiento</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <button type="button" onclick="selectTestMode('block')" id="mode-btn-block" class="test-mode-btn p-4 rounded-xl border-2 border-red-500 bg-red-500/10 text-left transition">
+                                    <div class="font-bold text-white text-sm mb-1">Por Bloques Temáticos</div>
+                                    <div class="text-xs text-slate-400">Elige uno o todos los bloques del temario</div>
+                                </button>
+                                <button type="button" onclick="selectTestMode('simulacro')" id="mode-btn-simulacro" class="test-mode-btn p-4 rounded-xl border border-slate-700 bg-slate-850 hover:border-slate-600 text-left transition">
+                                    <div class="font-bold text-white text-sm mb-1">Simulacro Oficial</div>
+                                    <div class="text-xs text-slate-400">Mezcla aleatoria cronometrada oficial</div>
+                                </button>
+                                <button type="button" onclick="selectTestMode('failed')" id="mode-btn-failed" class="test-mode-btn p-4 rounded-xl border border-slate-700 bg-slate-850 hover:border-slate-600 text-left transition">
+                                    <div class="font-bold text-white text-sm mb-1">Repaso de Falladas</div>
+                                    <div class="text-xs text-slate-400">Preguntas falladas pendientes (<span id="config-failed-num">0</span>)</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Selector de Bloque (visible en modo block) -->
+                        <div id="block-selector-container">
+                            <label for="test-block-select" class="block text-sm font-semibold text-slate-200 mb-2">2. Selecciona Bloque Temático</label>
+                            <select id="test-block-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500">
+                                <option value="ALL">Todos los bloques (Temario Completo)</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label for="test-num-questions" class="block text-sm font-semibold text-slate-200 mb-2">Nº de Preguntas</label>
+                                <select id="test-num-questions" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500">
+                                    <option value="10">10 preguntas</option>
+                                    <option value="20" selected>20 preguntas</option>
+                                    <option value="30">30 preguntas</option>
+                                    <option value="50">50 preguntas</option>
+                                    <option value="ALL">Todas las disponibles</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="test-penalty" class="block text-sm font-semibold text-slate-200 mb-2">Penalización por Fallo</label>
+                                <select id="test-penalty" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500">
+                                    <option value="3" selected>Cada 3 fallos resta 1 [Estándar]</option>
+                                    <option value="4">Cada 4 fallos resta 1 (-0.25)</option>
+                                    <option value="0">Sin penalización (0.00)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="test-time-per-q" class="block text-sm font-semibold text-slate-200 mb-2">Temporizador</label>
+                                <select id="test-time-per-q" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-red-500">
+                                    <option value="60" selected>1 min / pregunta (Oficial)</option>
+                                    <option value="45">45 seg / pregunta (Intensivo)</option>
+                                    <option value="90">1.5 min / pregunta (Pausado)</option>
+                                    <option value="0">Sin límite de tiempo</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+                            <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                                <input type="checkbox" id="test-instant-feedback" class="w-4 h-4 rounded border-slate-700 bg-slate-900 text-red-500 focus:ring-red-500">
+                                <span class="text-sm text-slate-300"><strong>Modo Estudio</strong> (corrección y explicación inmediata tras responder)</span>
+                            </label>
+                        </div>
+
+                        <button onclick="launchConfiguredTest()" class="w-full py-4 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white font-bold text-base shadow-lg shadow-red-500/25 transition flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                            Iniciar Test Ahora
+                        </button>
+                    </div>
+
+                    <!-- Resumen de fórmula y atajos -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="text-base font-bold text-white mb-2 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                Baremo y Atajos de Teclado
+                            </h3>
+                            <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                                Las respuestas en blanco ni suman ni restan puntos en la calificación final sobre 10.
+                            </p>
+                            <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 font-mono text-xs text-orange-300 text-center">
+                                Nota = [ Aciertos - (Fallos / N) ] × (10 / Total)
+                            </div>
+                        </div>
+                        <div class="space-y-2.5 text-xs text-slate-300">
+                            <div class="flex items-start gap-2">
+                                <span class="text-red-400 font-bold">⌨️</span>
+                                <span>Teclas <strong>1-4</strong> o <strong>A-D</strong> para responder rápidamente.</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="text-red-400 font-bold">⬅️➡️</span>
+                                <span>Flechas <strong>Izquierda / Derecha</strong> para navegar entre preguntas.</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="text-red-400 font-bold">🚩</span>
+                                <span>Marca preguntas dudosas y vuelve a pulsar una opción para dejarla en blanco.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA B: EXAMEN ACTIVO EN CURSO -->
+            <div id="test-active-view" class="hidden space-y-6">
+                <!-- Barra Superior del Examen -->
+                <div class="glass-card rounded-2xl p-4 space-y-3 sticky top-2 z-20 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <span id="active-test-badge" class="px-3 py-1 rounded-lg bg-red-500/20 text-red-400 text-xs font-bold uppercase tracking-wider">Simulacro</span>
+                            <span class="text-sm font-semibold text-slate-300">Pregunta <span id="active-q-current" class="text-white font-bold">1</span> de <span id="active-q-total">20</span></span>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <div id="timer-box" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 font-mono text-sm font-bold text-white">
+                                <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <span id="test-timer-display">20:00</span>
+                            </div>
+                            <button onclick="confirmFinishTest()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white text-xs sm:text-sm font-bold transition shadow-lg shadow-red-600/20">
+                                Finalizar y Corregir
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Barra de Progreso -->
+                    <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                        <div id="active-exam-progress" class="bg-gradient-to-r from-red-500 to-orange-500 h-1.5 transition-all duration-300" style="width: 5%"></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                    <!-- Tarjeta de Pregunta -->
+                    <div class="lg:col-span-3 glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between min-h-[430px]">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                <span id="active-q-block" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-800 text-orange-300 border border-slate-700">Bloque Temático</span>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="clearCurrentAnswer()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+                                        Borrar respuesta
+                                    </button>
+                                    <button onclick="toggleFlagQuestion()" id="flag-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>
+                                        <span>Marcar dudosa</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <h2 id="active-q-text" class="text-lg sm:text-xl font-bold text-white leading-relaxed mb-6">
+                                Enunciado de la pregunta...
+                            </h2>
+
+                            <!-- Opciones A, B, C, D -->
+                            <div id="active-q-options" class="space-y-3">
+                                <!-- Opciones dinámicas -->
+                            </div>
+
+                            <!-- Explicación Inmediata (si modo estudio está activo) -->
+                            <div id="instant-explanation-box" class="hidden mt-6 p-4 rounded-xl bg-slate-900/90 border border-orange-500/40">
+                                <div class="text-xs font-bold uppercase tracking-wider text-orange-400 mb-1">Justificación Técnica / Normativa</div>
+                                <p id="instant-explanation-text" class="text-sm text-slate-300 leading-relaxed"></p>
+                            </div>
+                        </div>
+
+                        <!-- Navegación Anterior / Siguiente -->
+                        <div class="flex items-center justify-between pt-6 mt-6 border-t border-slate-800">
+                            <button onclick="prevQuestion()" id="btn-prev-q" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-white text-sm font-semibold transition flex items-center gap-2">
+                                ← Anterior
+                            </button>
+                            <span class="text-xs text-slate-500 hidden sm:inline">Atajos: Teclas 1-4 / A-D y Flechas ← →</span>
+                            <button onclick="nextQuestion()" id="btn-next-q" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition flex items-center gap-2">
+                                Siguiente →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mapa / Rejilla de Preguntas -->
+                    <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-sm font-bold text-white mb-3">Navegador de Preguntas</h3>
+                            <div id="question-grid-nav" class="grid grid-cols-5 gap-2 mb-5 max-h-72 overflow-y-auto pr-1">
+                                <!-- Botones numéricos dinámicos -->
+                            </div>
+                        </div>
+                        <div class="space-y-2 text-xs text-slate-400 border-t border-slate-800 pt-4">
+                            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-red-500 inline-block"></span> Respondida</div>
+                            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-amber-500/30 border border-amber-400 inline-block"></span> Marcada dudosa</div>
+                            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-slate-800 border border-slate-700 inline-block"></span> Sin responder</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA C: RESULTADOS Y REVISIÓN DETALLADA -->
+            <div id="test-results-view" class="hidden space-y-6">
+                <div class="glass-card rounded-2xl p-6 sm:p-8">
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-slate-800">
+                        <div>
+                            <span id="result-status-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2 bg-emerald-500/20 text-emerald-400">APTO EN TEÓRICO</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Resultado Oficial CBP ACADEMY</h2>
+                            <p id="result-penalty-breakdown" class="text-sm text-slate-400 mt-1">Penalización aplicada: -0.00 pts</p>
+                        </div>
+                        <div class="flex items-center gap-6 bg-slate-900 px-6 py-4 rounded-2xl border border-slate-800">
+                            <div class="text-center">
+                                <span class="block text-xs text-slate-400 uppercase font-semibold">Nota Neta</span>
+                                <span id="result-final-score" class="text-4xl font-extrabold text-orange-400">7.50</span>
+                            </div>
+                            <div class="h-10 w-px bg-slate-800"></div>
+                            <div class="grid grid-cols-3 gap-4 text-center text-xs">
+                                <div>
+                                    <span class="block font-bold text-emerald-400 text-lg" id="result-correct">0</span>
+                                    <span class="text-slate-400">Aciertos</span>
+                                </div>
+                                <div>
+                                    <span class="block font-bold text-red-400 text-lg" id="result-wrong">0</span>
+                                    <span class="text-slate-400">Fallos</span>
+                                </div>
+                                <div>
+                                    <span class="block font-bold text-slate-300 text-lg" id="result-blank">0</span>
+                                    <span class="text-slate-400">Blanco</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-6">
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="resetToTestConfig()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white text-sm font-semibold transition">
+                                Configurar Nuevo Test
+                            </button>
+                            <button onclick="startFailedTest()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition">
+                                Repasar Mis Fallos
+                            </button>
+                        </div>
+
+                        <!-- Filtros de revisión -->
+                        <div class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800 text-xs">
+                            <button onclick="setReviewFilter('ALL')" id="rev-filter-ALL" class="rev-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-red-600 text-white transition">Todas</button>
+                            <button onclick="setReviewFilter('WRONG')" id="rev-filter-WRONG" class="rev-filter-btn px-3 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white transition">Incorrectas</button>
+                            <button onclick="setReviewFilter('CORRECT')" id="rev-filter-CORRECT" class="rev-filter-btn px-3 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white transition">Correctas</button>
+                            <button onclick="setReviewFilter('FLAGGED')" id="rev-filter-FLAGGED" class="rev-filter-btn px-3 py-1.5 rounded-lg font-semibold text-slate-400 hover:text-white transition">Dudosas</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revisión Pregunta por Pregunta -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-white">Revisión Detallada y Explicaciones</h3>
+                    <div id="results-review-list" class="space-y-4">
+                        <!-- Renderizado dinámico -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 3: BANCO DE PREGUNTAS E IMPORTADOR                            -->
+        <!-- ===================================================================== -->
+        <section id="tab-question-bank" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl font-extrabold text-white">Banco de Preguntas e Importador</h1>
+                    <p class="text-slate-400 text-sm">Personaliza tu base de datos de preguntas CBP ACADEMY, importa test en lote o exporta copias de seguridad</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="exportQuestionsJSON()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        Exportar JSON
+                    </button>
+                    <button onclick="confirmResetDefaultBank()" class="px-4 py-2.5 rounded-xl bg-red-950/60 hover:bg-red-900/60 text-red-300 text-xs font-semibold border border-red-800/60 transition">
+                        Restaurar Banco Base
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Formulario: Añadir Pregunta Individual -->
+                <div class="glass-card rounded-2xl p-6">
+                    <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-red-500/20 text-red-400 flex items-center justify-center text-sm">+</span>
+                        Añadir Pregunta Manualmente
+                    </h2>
+                    <form id="add-question-form" onsubmit="handleAddSingleQuestion(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Bloque Temático</label>
+                            <input type="text" id="new-q-block" list="blocks-datalist" required placeholder="Ej. Teoría del Fuego e Hidráulica" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-red-500">
+                            <datalist id="blocks-datalist"></datalist>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Enunciado de la Pregunta</label>
+                            <textarea id="new-q-text" rows="2" required placeholder="Escribe aquí el enunciado oficial..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-red-500"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 mb-1">Opción A (1)</label>
+                                <input type="text" id="new-q-opt0" required placeholder="Respuesta A" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 mb-1">Opción B (2)</label>
+                                <input type="text" id="new-q-opt1" required placeholder="Respuesta B" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 mb-1">Opción C (3)</label>
+                                <input type="text" id="new-q-opt2" required placeholder="Respuesta C" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 mb-1">Opción D (4)</label>
+                                <input type="text" id="new-q-opt3" required placeholder="Respuesta D" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Respuesta Correcta</label>
+                                <select id="new-q-correct" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-red-500">
+                                    <option value="0">Opción A (1)</option>
+                                    <option value="1">Opción B (2)</option>
+                                    <option value="2">Opción C (3)</option>
+                                    <option value="3">Opción D (4)</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Explicación Técnica / Normativa</label>
+                                <input type="text" id="new-q-explanation" placeholder="Ej. Artículo 17 CE / CTE DB-SI..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-red-500">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition shadow-lg shadow-red-500/20">
+                            Guardar en Banco CBP ACADEMY
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Importador Masivo (JSON o Texto Estructurado) -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                            Importador Masivo (JSON o Texto)
+                        </h2>
+                        <p class="text-xs text-slate-400 mb-3 leading-relaxed">
+                            Pega un array JSON o líneas separadas por <code class="text-orange-300">|</code> con el índice correcto (1-4 o A-D):<br>
+                            <code class="text-[11px] text-slate-300 bg-slate-900 px-2 py-1 rounded block mt-1">Bloque | Pregunta | Opción A | Opción B | Opción C | Opción D | ÍndiceCorrecto(1-4) | Explicación</code>
+                        </p>
+                        <textarea id="bulk-import-input" rows="8" placeholder="Teoría del Fuego e Hidráulica | ¿Cuántos pascales equivalen a 1 bar? | 1.000 Pa | 10.000 Pa | 100.000 Pa | 1.000.000 Pa | 3 | 1 bar equivale exactamente a 100.000 Pascales (100 kPa)." class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-xs font-mono text-slate-200 focus:outline-none focus:border-red-500"></textarea>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="handleBulkImport()" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white font-bold text-sm transition">
+                            Importar Preguntas
+                        </button>
+                        <button onclick="loadSampleBulkFormat()" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition">
+                            Cargar Ejemplo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Listado Explorador del Banco Actual -->
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Base de Datos de Preguntas (<span id="bank-count-label">0</span>)</h3>
+                        <p class="text-xs text-slate-400">Filtra por bloque temático o busca términos clave</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <select id="bank-filter-block" onchange="renderQuestionBankList()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-500">
+                            <option value="ALL">Todos los bloques</option>
+                        </select>
+                        <input type="text" id="bank-search-input" oninput="renderQuestionBankList()" placeholder="Buscar pregunta..." class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-500">
+                    </div>
+                </div>
+                <div id="bank-questions-list" class="space-y-3 max-h-[460px] overflow-y-auto pr-1">
+                    <!-- Lista dinámica -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 4: CALCULADORA DE PRUEBAS FÍSICAS Y BAREMO                    -->
+        <!-- ===================================================================== -->
+        <section id="tab-baremo" class="hidden space-y-6">
+            <div>
+                <h1 class="text-2xl font-extrabold text-white">Calculadora de Pruebas Físicas y Baremo</h1>
+                <p class="text-slate-400 text-sm">Ajusta tus marcas con los deslizadores o valores numéricos y simula tu nota global de oposición</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Pruebas Físicas con Sliders + Inputs -->
+                <div class="lg:col-span-2 glass-card rounded-2xl p-6 space-y-5">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <h2 class="text-lg font-bold text-white">Baremo Pruebas Físicas (0 - 10 pts)</h2>
+                        <span class="text-xs px-2.5 py-1 rounded-lg bg-red-500/15 text-red-400 font-semibold">Escala Oficial CBP</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- 1.000m lisos -->
+                        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2.5">
+                            <div class="flex justify-between items-center">
+                                <label class="text-sm font-bold text-white">Carrera 1.000 metros</label>
+                                <span id="score-1000m" class="text-sm font-extrabold text-orange-400">7.5 pts</span>
+                            </div>
+                            <input type="range" id="slider-1000m" min="165" max="230" value="192" oninput="sync1000mFromSlider(this.value)" class="w-full">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-1.5">
+                                    <input type="number" id="input-1000m-min" value="3" min="2" max="4" oninput="sync1000mFromInputs()" class="w-14 bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white text-center">
+                                    <span class="text-xs text-slate-400">min</span>
+                                    <input type="number" id="input-1000m-sec" value="12" min="0" max="59" oninput="sync1000mFromInputs()" class="w-14 bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white text-center">
+                                    <span class="text-xs text-slate-400">seg</span>
+                                </div>
+                                <span class="text-[11px] text-slate-500">10p: 2'50" | 5p: 3'35"</span>
+                            </div>
+                        </div>
+
+                        <!-- 100m lisos -->
+                        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2.5">
+                            <div class="flex justify-between items-center">
+                                <label class="text-sm font-bold text-white">Velocidad 100 metros</label>
+                                <span id="score-100m" class="text-sm font-extrabold text-orange-400">7.5 pts</span>
+                            </div>
+                            <input type="range" id="slider-100m" min="11.0" max="14.5" step="0.1" value="12.4" oninput="document.getElementById('input-100m').value=this.value; calculatePhysicalScore()" class="w-full">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-1.5">
+                                    <input type="number" step="0.1" id="input-100m" value="12.4" min="10.5" max="16" oninput="document.getElementById('slider-100m').value=this.value; calculatePhysicalScore()" class="w-20 bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white text-center">
+                                    <span class="text-xs text-slate-400">seg</span>
+                                </div>
+                                <span class="text-[11px] text-slate-500">10p: 11.4" | 5p: 13.4"</span>
+                            </div>
+                        </div>
+
+                        <!-- Dominadas -->
+                        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2.5">
+                            <div class="flex justify-between items-center">
+                                <label class="text-sm font-bold text-white">Dominadas (Barra fija)</label>
+                                <span id="score-pullups" class="text-sm font-extrabold text-orange-400">8.0 pts</span>
+                            </div>
+                            <input type="range" id="slider-pullups" min="8" max="26" step="1" value="18" oninput="document.getElementById('input-pullups').value=this.value; calculatePhysicalScore()" class="w-full">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-1.5">
+                                    <input type="number" id="input-pullups" value="18" min="0" max="35" oninput="document.getElementById('slider-pullups').value=this.value; calculatePhysicalScore()" class="w-20 bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white text-center">
+                                    <span class="text-xs text-slate-400">reps</span>
+                                </div>
+                                <span class="text-[11px] text-slate-500">10p: 22 | 5p: 12</span>
+                            </div>
+                        </div>
+
+                        <!-- Trepa de Cuerda 6m -->
+                        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2.5">
+                            <div class="flex justify-between items-center">
+                                <label class="text-sm font-bold text-white">Trepa de Cuerda (6m)</label>
+                                <span id="score-rope" class="text-sm font-extrabold text-orange-400">7.6 pts</span>
+                            </div>
+                            <input type="range" id="slider-rope" min="4.5" max="10.5" step="0.1" value="6.8" oninput="document.getElementById('input-rope').value=this.value; calculatePhysicalScore()" class="w-full">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-1.5">
+                                    <input type="number" step="0.1" id="input-rope" value="6.8" min="3.5" max="15" oninput="document.getElementById('slider-rope').value=this.value; calculatePhysicalScore()" class="w-20 bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white text-center">
+                                    <span class="text-xs text-slate-400">seg</span>
+                                </div>
+                                <span class="text-[11px] text-slate-500">10p: 5.2" | 5p: 8.5"</span>
+                            </div>
+                        </div>
+
+                        <!-- Press Banca -->
+                        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2.5">
+                            <div class="flex justify-between items-center">
+                                <label class="text-sm font-bold text-white">Press Banca (45 kg)</label>
+                                <span id="score-bench" class="text-sm font-extrabold text-orange-400">7.8 pts</span>
+                            </div>
+                            <input type="range" id="slider-bench" min="15" max="45" step="1" value="32" oninput="document.getElementById('input-bench').value=this.value; calculatePhysicalScore()" class="w-full">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-1.5">
+                                    <input type="number" id="input-bench" value="32" min="0" max="60" oninput="document.getElementById('slider-bench').value=this.value; calculatePhysicalScore()" class="w-20 bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white text-center">
+                                    <span class="text-xs text-slate-400">reps</span>
+                                </div>
+                                <span class="text-[11px] text-slate-500">10p: 40 | 5p: 22</span>
+                            </div>
+                        </div>
+
+                        <!-- Natación 100m Libre -->
+                        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2.5">
+                            <div class="flex justify-between items-center">
+                                <label class="text-sm font-bold text-white">Natación 100m Libre</label>
+                                <span id="score-swim" class="text-sm font-extrabold text-orange-400">7.1 pts</span>
+                            </div>
+                            <input type="range" id="slider-swim" min="60" max="98" value="78" oninput="syncSwimFromSlider(this.value)" class="w-full">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-1.5">
+                                    <input type="number" id="input-swim-min" value="1" min="0" max="2" oninput="syncSwimFromInputs()" class="w-14 bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white text-center">
+                                    <span class="text-xs text-slate-400">min</span>
+                                    <input type="number" id="input-swim-sec" value="18" min="0" max="59" oninput="syncSwimFromInputs()" class="w-14 bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white text-center">
+                                    <span class="text-xs text-slate-400">seg</span>
+                                </div>
+                                <span class="text-[11px] text-slate-500">10p: 1'04" | 5p: 1'28"</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulador Nota Global Oposición -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+                    <div>
+                        <h2 class="text-lg font-bold text-white mb-1">Ponderación Final Oposición</h2>
+                        <p class="text-xs text-slate-400 mb-5">50% Teórico + 40% Pruebas Físicas + 10% Méritos</p>
+
+                        <div class="space-y-4">
+                            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 flex justify-between items-center">
+                                <span class="text-sm text-slate-300">Media Físicas (40%):</span>
+                                <span id="total-physical-avg" class="text-xl font-extrabold text-orange-400">7.58</span>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold text-slate-300 mb-1">
+                                    <span>Nota Examen Teórico (50%)</span>
+                                    <button onclick="useDashboardAvgInBaremo()" class="text-red-400 hover:underline">Usar media tests</button>
+                                </div>
+                                <input type="number" step="0.01" id="input-theory-score" value="7.40" min="0" max="10" oninput="calculateFinalOppositionScore()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-red-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Méritos / Concurso sobre 10 (10% - Carnets C+E, cursos)</label>
+                                <input type="number" step="0.1" id="input-merits-score" value="8.0" min="0" max="10" oninput="calculateFinalOppositionScore()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-red-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-gradient-to-br from-red-600/25 to-orange-500/20 border border-red-500/40 text-center">
+                        <span class="text-xs font-bold uppercase tracking-wider text-orange-300">Nota Final Ponderada</span>
+                        <div id="final-opposition-score" class="text-4xl font-extrabold text-white my-1">7.53</div>
+                        <span class="text-xs text-slate-300">Sobre 10.00 puntos totales</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 5: HERRAMIENTAS DE ESTUDIO E HIDRÁULICA                       -->
+        <!-- ===================================================================== -->
+        <section id="tab-tools" class="hidden space-y-6">
+            <div>
+                <h1 class="text-2xl font-extrabold text-white">Herramientas de Estudio e Hidráulica</h1>
+                <p class="text-slate-400 text-sm">Temporizador Pomodoro táctico, calculadora de pérdidas de carga y control del temario oficial</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Temporizador Pomodoro con Anillo Visual -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col items-center justify-center text-center space-y-5">
+                    <div class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800">
+                        <button onclick="setPomodoroMode(50, 'Bloque Opositor (50/10)')" id="pomo-btn-50" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-red-600 text-white transition">50m Opositor</button>
+                        <button onclick="setPomodoroMode(25, 'Pomodoro Clásico (25/5)')" id="pomo-btn-25" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">25m Clásico</button>
+                        <button onclick="setPomodoroMode(10, 'Descanso Táctico (10m)')" id="pomo-btn-10" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">10m Pausa</button>
+                    </div>
+
+                    <!-- Anillo SVG de Progreso -->
+                    <div class="relative w-48 h-48 flex items-center justify-center">
+                        <svg class="w-48 h-48 transform -rotate-90" viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="52" stroke="#1e293b" stroke-width="8" fill="none"/>
+                            <circle id="pomo-ring-circle" cx="60" cy="60" r="52" stroke="#ef4444" stroke-width="8" fill="none" stroke-dasharray="326.72" stroke-dashoffset="0" stroke-linecap="round" class="transition-all duration-500"/>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span id="pomo-display" class="text-4xl font-mono font-extrabold text-white tracking-tight">50:00</span>
+                            <span id="pomo-status-label" class="text-[11px] font-bold uppercase tracking-wider text-orange-400 mt-1">Bloque Opositor</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button onclick="togglePomodoro()" id="pomo-start-btn" class="px-6 py-3 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white font-bold text-sm shadow-lg shadow-red-500/20 transition">
+                            Iniciar Sesión
+                        </button>
+                        <button onclick="resetPomodoro()" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm transition">
+                            Reiniciar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Calculadora Hidráulica Rápida (Pérdida de Carga en Mangueras) -->
+                <div class="glass-card rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-lg font-bold text-white">Calculadora Hidráulica en Tendidos</h2>
+                        <span class="text-xs px-2.5 py-1 rounded-lg bg-red-500/15 text-red-400 font-semibold">Cálculo en Bomba</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Calcula pérdida de carga (J), presión geométrica por altura y presión de impulsión requerida en bomba.</p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Diámetro Manguera</label>
+                            <select id="hydro-diameter" oninput="calculateHydraulics()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                                <option value="25">25 mm (Pronto socorro)</option>
+                                <option value="45" selected>45 mm (Ataque)</option>
+                                <option value="70">70 mm (Alimentación)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Caudal Q (L/min)</label>
+                            <input type="number" id="hydro-flow" value="250" min="50" max="2000" step="25" oninput="calculateHydraulics()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Longitud (m)</label>
+                            <input type="number" id="hydro-length" value="80" min="10" max="1000" step="10" oninput="calculateHydraulics()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Desnivel (m)</label>
+                            <input type="number" id="hydro-height" value="15" min="-50" max="150" step="1" oninput="calculateHydraulics()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Presión en Punta de Lanza (bar)</label>
+                            <input type="number" id="hydro-nozzle" value="6.0" min="1" max="12" step="0.5" oninput="calculateHydraulics()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 grid grid-cols-3 gap-2 text-center">
+                        <div>
+                            <span class="block text-[11px] text-slate-400">Pérdida Carga (J)</span>
+                            <span id="hydro-res-loss" class="text-base font-extrabold text-orange-400">1.75 bar</span>
+                        </div>
+                        <div>
+                            <span class="block text-[11px] text-slate-400">Presión Elevación</span>
+                            <span id="hydro-res-height" class="text-base font-extrabold text-blue-400">1.50 bar</span>
+                        </div>
+                        <div>
+                            <span class="block text-[11px] text-slate-400">Presión en Bomba</span>
+                            <span id="hydro-res-pump" class="text-base font-extrabold text-emerald-400">9.25 bar</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checklist de Temario Oficial -->
+            <div class="glass-card rounded-2xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-white">Checklist Temario General y Específico</h2>
+                        <p class="text-xs text-slate-400">Marca los temas dominados para sincronizar tu porcentaje de avance en CBP ACADEMY</p>
+                    </div>
+                    <span id="syllabus-pct-badge" class="px-3 py-1 rounded-full bg-red-500/15 text-red-400 text-xs font-bold">0% Completado</span>
+                </div>
+                <div id="syllabus-checklist" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <!-- Generado dinámicamente -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================================= -->
+    <!-- LÓGICA DE LA APLICACIÓN CBP ACADEMY (JAVASCRIPT)                          -->
+    <!-- ========================================================================= -->
+    <script>
+        // =========================================================================
+        // 1. BANCO DE 30 PREGUNTAS REALES DE OPOSICIÓN A BOMBERO
+        // =========================================================================
+        const DEFAULT_QUESTIONS = [
+            // BLOQUE 1: Legislación y Constitución (5 preguntas)
+            {
+                id: 'cbp_1',
+                block: 'Legislación y Constitución',
+                text: 'Según el artículo 17.2 de la Constitución Española de 1978, ¿cuál es el plazo máximo de duración de la detención preventiva?',
+                options: [
+                    '24 horas desde el momento de la detención.',
+                    '48 horas improrrogables.',
+                    '72 horas, debiendo ser puesto en libertad o a disposición de la autoridad judicial.',
+                    '96 horas en delitos graves.'
+                ],
+                correct: 2,
+                explanation: 'El artículo 17.2 CE dispone que la detención preventiva no podrá durar más del tiempo estrictamente necesario y, en todo caso, en el plazo máximo de 72 horas el detenido deberá ser puesto en libertad o a disposición de la autoridad judicial.'
+            },
+            {
+                id: 'cbp_2',
+                block: 'Legislación y Constitución',
+                text: 'De acuerdo con la Ley 39/2015, del Procedimiento Administrativo Común, cuando los plazos se señalen por días, ¿cómo se entiende que son estos salvo que por Ley o Derecho de la UE se exprese otro cómputo?',
+                options: [
+                    'Días naturales, incluyendo domingos y festivos.',
+                    'Días hábiles, excluyéndose del cómputo los sábados, los domingos y los declarados festivos.',
+                    'Días hábiles, incluyendo los sábados pero excluyendo domingos y festivos.',
+                    'Días naturales a contar desde el día siguiente a la publicación.'
+                ],
+                correct: 1,
+                explanation: 'El artículo 30.2 de la Ley 39/2015 establece que siempre que por Ley o en el Derecho de la Unión Europea no se exprese otro cómputo, cuando los plazos se señalen por días, se entiende que éstos son hábiles, excluyéndose del cómputo los sábados, los domingos y los declarados festivos.'
+            },
+            {
+                id: 'cbp_3',
+                block: 'Legislación y Constitución',
+                text: 'Según la Ley 31/1995 de Prevención de Riesgos Laborales (LPRL), ¿a quién corresponde el deber de garantizar la seguridad y la salud de los trabajadores a su servicio en todos los aspectos relacionados con el trabajo?',
+                options: [
+                    'Exclusivamente al Comité de Seguridad y Salud.',
+                    'Al empresario (o Administración Pública empleadora).',
+                    'A los Delegados de Prevención.',
+                    'A la Inspección de Trabajo y Seguridad Social.'
+                ],
+                correct: 1,
+                explanation: 'El artículo 14.2 de la Ley 31/1995 (LPRL) establece que en cumplimiento del deber de protección, el empresario deberá garantizar la seguridad y la salud de los trabajadores a su servicio en todos los aspectos relacionados con el trabajo.'
+            },
+            {
+                id: 'cbp_4',
+                block: 'Legislación y Constitución',
+                text: 'Conforme a la Ley 17/2015, del Sistema Nacional de Protección Civil, ¿quién tiene la competencia para declarar una emergencia de interés nacional?',
+                options: [
+                    'El Presidente de la Comunidad Autónoma afectada.',
+                    'El Ministro del Interior, por propia iniciativa o a instancia de las CC.AA. o Delegados del Gobierno.',
+                    'El Director General de Protección Civil y Emergencias.',
+                    'El Consejo de Ministros mediante Real Decreto.'
+                ],
+                correct: 1,
+                explanation: 'El artículo 29 de la Ley 17/2015 atribuye al titular del Ministerio del Interior la declaración de interés nacional de una emergencia.'
+            },
+            {
+                id: 'cbp_5',
+                block: 'Legislación y Constitución',
+                text: 'Según el Estatuto Básico del Empleado Público (TREBEP), ¿qué carácter tienen los funcionarios de los Cuerpos de Bomberos al ejercer funciones que implican participación directa o indirecta en el ejercicio de potestades públicas?',
+                options: [
+                    'Personal laboral fijo.',
+                    'Funcionarios de carrera.',
+                    'Personal eventual de confianza.',
+                    'Contratados administrativos temporales.'
+                ],
+                correct: 1,
+                explanation: 'Según el artículo 9.2 del TREBEP, el ejercicio de funciones que impliquen la participación directa o indirecta en el ejercicio de las potestades públicas o en la salvaguardia de los intereses generales corresponde exclusivamente a los funcionarios públicos (funcionarios de carrera).'
+            },
+
+            // BLOQUE 2: Teoría del Fuego e Hidráulica (6 preguntas)
+            {
+                id: 'cbp_6',
+                block: 'Teoría del Fuego e Hidráulica',
+                text: 'Además de los tres elementos del triángulo del fuego (combustible, comburente y energía de activación), ¿qué cuarto factor incorpora el tetraedro del fuego?',
+                options: [
+                    'La presión atmosférica del recinto.',
+                    'La reacción en cadena (radicales libres).',
+                    'La conductividad térmica del combustible.',
+                    'El punto de inflamación (flash point).'
+                ],
+                correct: 1,
+                explanation: 'El tetraedro del fuego añade la reacción en cadena (generación y propagación de radicales libres) como cuarto elemento indispensable para mantener la combustión con llama.'
+            },
+            {
+                id: 'cbp_7',
+                block: 'Teoría del Fuego e Hidráulica',
+                text: 'Según la ecuación de Darcy-Weisbach aplicada a mangueras contra incendios, si duplicamos el caudal (Q) manteniendo constante diámetro y longitud, ¿cómo varía la pérdida de carga (J)?',
+                options: [
+                    'Se duplica (×2).',
+                    'Se triplica (×3).',
+                    'Se cuadruplica (×4).',
+                    'Aumenta ocho veces (×8).'
+                ],
+                correct: 2,
+                explanation: 'La pérdida de carga es directamente proporcional al cuadrado del caudal (J ∝ Q²). Al duplicar Q (2² = 4), la pérdida de carga se cuadruplica.'
+            },
+            {
+                id: 'cbp_8',
+                block: 'Teoría del Fuego e Hidráulica',
+                text: '¿Cuál es la altura máxima teórica de aspiración de una bomba centrífuga a nivel del mar con agua limpia y presión atmosférica normal (1 atm)?',
+                options: [
+                    '7,50 metros.',
+                    '9,81 metros.',
+                    '10,33 metros.',
+                    '14,70 metros.'
+                ],
+                correct: 2,
+                explanation: 'La presión atmosférica normal (101.325 Pa) equivale a 10,33 metros de columna de agua (mca). En la práctica la aspiración máxima útil es de unos 7,5 a 8 metros.'
+            },
+            {
+                id: 'cbp_9',
+                block: 'Teoría del Fuego e Hidráulica',
+                text: '¿Cómo se denomina la transición rápida hacia un estado de combustión total de todas las superficies combustibles en un recinto cerrado debido a la radiación térmica del colchón de gases?',
+                options: [
+                    'Backdraft.',
+                    'Flashover (combustión súbita generalizada).',
+                    'BLEVE.',
+                    'Boil-over.'
+                ],
+                correct: 1,
+                explanation: 'El Flashover ocurre cuando el incendio pasa de controlado por el combustible a generalizado al alcanzar todos los materiales su temperatura de ignición por radiación térmica.'
+            },
+            {
+                id: 'cbp_10',
+                block: 'Teoría del Fuego e Hidráulica',
+                text: '¿Qué fenómeno destructivo se produce en bombas centrífugas cuando la presión absoluta en el ojo del rodete cae por debajo de la tensión de vapor del agua, formando burbujas que implosionan violentamente?',
+                options: [
+                    'Golpe de ariete.',
+                    'Cavitación.',
+                    'Efecto Venturi.',
+                    'Cebado inverso.'
+                ],
+                correct: 1,
+                explanation: 'La cavitación ocurre cuando el agua vaporiza localmente en la aspiración por baja presión y las burbujas colapsan al llegar a zonas de alta presión del rodete, dañando los álabes.'
+            },
+            {
+                id: 'cbp_11',
+                block: 'Teoría del Fuego e Hidráulica',
+                text: 'Según la norma UNE-EN 2 sobre clases de fuego, ¿a qué clase corresponden los fuegos de aceites y grasas vegetales o animales en aparatos de cocina?',
+                options: [
+                    'Clase B.',
+                    'Clase C.',
+                    'Clase D.',
+                    'Clase F.'
+                ],
+                correct: 3,
+                explanation: 'La clase F comprende los fuegos derivados de la utilización de ingredientes para cocinar (aceites y grasas vegetales o animales) en aparatos de cocina.'
+            },
+
+            // BLOQUE 3: Vehículos y Herramientas (5 preguntas)
+            {
+                id: 'cbp_12',
+                block: 'Vehículos y Herramientas',
+                text: 'Según la norma UNE-EN 1846 sobre clasificación de vehículos contra incendios, ¿qué significa la nomenclatura BUP?',
+                options: [
+                    'Bomba Urbana Ligera.',
+                    'Bomba Urbana Pesada.',
+                    'Bomba Nodriza Pesada.',
+                    'Bomba Forestal Pesada.'
+                ],
+                correct: 1,
+                explanation: 'BUP corresponde a Bomba Urbana Pesada (masa máxima autorizada superior a 16 toneladas según clasificación habitual de parques españoles, frente a BUL que es Ligera).'
+            },
+            {
+                id: 'cbp_13',
+                block: 'Vehículos y Herramientas',
+                text: 'En un Equipo de Respiración Autónoma (ERA) con botella de composite de 6,8 litros cargada a 300 bar de presión, ¿cuál es el volumen teórico de aire respirable disponible?',
+                options: [
+                    '1.360 litros.',
+                    '1.800 litros.',
+                    '2.040 litros.',
+                    '2.250 litros.'
+                ],
+                correct: 2,
+                explanation: 'Aplicando la ley de Boyle-Mariotte (P1·V1 = P2·V2): 6,8 litros × 300 bar = 2.040 litros de aire a presión atmosférica.'
+            },
+            {
+                id: 'cbp_14',
+                block: 'Vehículos y Herramientas',
+                text: '¿Qué presión nominal de trabajo utilizan habitualmente las herramientas hidráulicas de excarcelación (cizallas, separadores y cilindros ram) de doble efecto estándar?',
+                options: [
+                    '150 - 200 bar.',
+                    '350 - 400 bar.',
+                    '700 - 720 bar.',
+                    '1.000 - 1.200 bar.'
+                ],
+                correct: 2,
+                explanation: 'Los equipos hidráulicos de rescate vehicular trabajan habitualmente a una presión nominal de alta presión de 700 a 720 bar (70-72 MPa).'
+            },
+            {
+                id: 'cbp_15',
+                block: 'Vehículos y Herramientas',
+                text: 'En las mangueras flexibles planas utilizadas en los servicios de bomberos en España, ¿qué tipo de racor normalizado según norma UNE 23400 se emplea?',
+                options: [
+                    'Racor Storz.',
+                    'Racor Barcelona.',
+                    'Racor Guillemin.',
+                    'Racor BSP roscado.'
+                ],
+                correct: 1,
+                explanation: 'El racor normalizado en España para mangueras contra incendios (25, 45 y 70 mm) es el racor Barcelona (UNE 23400), caracterizado por ser simétrico y de conexión rápida por patillas.'
+            },
+            {
+                id: 'cbp_16',
+                block: 'Vehículos y Herramientas',
+                text: 'En un explosímetro (detector de gases combustibles), ¿en qué unidad se expresa habitualmente la lectura de concentración de gas inflamable?',
+                options: [
+                    'Partes por millón (ppm) de oxígeno.',
+                    'Porcentaje del Límite Inferior de Explosividad (% LIE / LEL).',
+                    'Miligramos por metro cúbico de CO2.',
+                    'Porcentaje del Límite Superior de Explosividad (% LSE).'
+                ],
+                correct: 1,
+                explanation: 'Los sensores catalíticos de los explosímetros miden la concentración de gases inflamables en porcentaje del Límite Inferior de Explosividad (% LIE), saltando la alarma primaria habitualmente al 10% o 20% del LIE.'
+            },
+
+            // BLOQUE 4: Rescate, Salvamento y Mercancías Peligrosas (5 preguntas)
+            {
+                id: 'cbp_17',
+                block: 'Rescate, Salvamento y Mercancías Peligrosas',
+                text: 'En el transporte de mercancías peligrosas por carretera (ADR), ¿qué significa una letra "X" delante del número de identificación de peligro (código Kemler) en el panel naranja?',
+                options: [
+                    'Materia altamente radiactiva.',
+                    'La materia reacciona peligrosamente con el agua.',
+                    'Materia explosiva con riesgo de proyección.',
+                    'Transporte bajo temperatura regulada.'
+                ],
+                correct: 1,
+                explanation: 'La letra X antepuesta al número de peligro advierte que la sustancia reacciona peligrosamente con el agua, prohibiéndose su uso salvo autorización expresa de especialistas.'
+            },
+            {
+                id: 'cbp_18',
+                block: 'Rescate, Salvamento y Mercancías Peligrosas',
+                text: 'En el acuerdo ADR, ¿qué indica la duplicación de una cifra en el número de identificación de peligro (por ejemplo, el código 33 para la gasolina UN 1203)?',
+                options: [
+                    'Que el vehículo lleva dos compartimentos cisterna.',
+                    'Una intensificación del peligro indicado por dicha cifra.',
+                    'Que la sustancia es tóxica además de inflamable.',
+                    'Que el producto se encuentra en estado sólido fundido.'
+                ],
+                correct: 1,
+                explanation: 'Según el ADR, la duplicación de una cifra indica una intensificación del peligro correspondiente (3 = líquido inflamable; 33 = líquido muy inflamable).'
+            },
+            {
+                id: 'cbp_19',
+                block: 'Rescate, Salvamento y Mercancías Peligrosas',
+                text: 'En rescate en altura, si montamos un triángulo de fuerzas repartidor de carga con un ángulo interno de 120° entre los dos anclajes, ¿qué carga soporta cada anclaje respecto al peso suspendido (P)?',
+                options: [
+                    '0,50 P (la mitad en cada anclaje).',
+                    '0,71 P en cada anclaje.',
+                    '1,00 P (el 100% del peso en cada anclaje).',
+                    '1,41 P en cada anclaje.'
+                ],
+                correct: 2,
+                explanation: 'A 120° de apertura, F = P / (2 · cos 60°) = P / (2 · 0,5) = P. Cada anclaje soporta el 100% de la carga total. Por seguridad se recomienda mantener ángulos inferiores a 60°.'
+            },
+            {
+                id: 'cbp_20',
+                block: 'Rescate, Salvamento y Mercancías Peligrosas',
+                text: 'En excarcelación vehicular (rescate en accidentes de tráfico), ¿qué procedimiento es obligatorio antes de cortar un pilar B o C en vehículos modernos?',
+                options: [
+                    'Cortar directamente con la cizalla a máxima velocidad.',
+                    'Desconectar la batería y "pelar y mirar" los guarnecidos para localizar botellas de airbags y pretensores.',
+                    'Aplicar espuma de alta expansión sobre el habitáculo.',
+                    'Retirar previamente el depósito de combustible.'
+                ],
+                correct: 1,
+                explanation: 'La técnica "pelar y mirar" (strip and peek) evita seccionar cilindros de gas comprimido de airbags de cortina o pretensores pirotécnicos ocultos tras los embellecedores.'
+            },
+            {
+                id: 'cbp_21',
+                block: 'Rescate, Salvamento y Mercancías Peligrosas',
+                text: '¿Cuál es el nivel más alto de protección química (estanco a gases y vapores, con ERA llevado en el interior) utilizado por bomberos en incidentes NRBQ / HazMat?',
+                options: [
+                    'Traje Tipo 3 (hermético a líquidos a presión).',
+                    'Traje Tipo 1a (hermético a gases con equipo respiratorio autónomo interior).',
+                    'Traje Tipo 5 (protección contra partículas sólidas).',
+                    'Traje de aproximación aluminizado.'
+                ],
+                correct: 1,
+                explanation: 'Los trajes de protección química Tipo 1a (nivel A en clasificación americana) son totalmente encapsulados y estancos a gases, llevando el ERA protegido en su interior.'
+            },
+
+            // BLOQUE 5: Construcción y CTE DB-SI (5 preguntas)
+            {
+                id: 'cbp_22',
+                block: 'Construcción y CTE DB-SI',
+                text: 'Según el CTE DB-SI 3 (Evacuación de ocupantes), ¿cuál es la longitud máxima general de un recorrido de evacuación cuando existe una única salida de planta (fondo de saco)?',
+                options: [
+                    '15 metros.',
+                    '25 metros.',
+                    '35 metros.',
+                    '50 metros.'
+                ],
+                correct: 1,
+                explanation: 'La Tabla 3.1 del CTE DB-SI 3 fija en 25 metros la longitud máxima del recorrido de evacuación hasta una salida de planta cuando solo existe una salida (salvo excepciones específicas como aparcamientos con 35m).'
+            },
+            {
+                id: 'cbp_23',
+                block: 'Construcción y CTE DB-SI',
+                text: 'Según el CTE DB-SI 5 (Intervención de los bomberos), ¿cuáles son las dimensiones mínimas libres de anchura y altura (gálibo) de los viales de aproximación de vehículos de bomberos?',
+                options: [
+                    'Anchura 3,00 m y altura 4,00 m.',
+                    'Anchura 3,50 m y altura 4,50 m.',
+                    'Anchura 4,00 m y altura 4,50 m.',
+                    'Anchura 3,50 m y altura 5,00 m.'
+                ],
+                correct: 1,
+                explanation: 'El apartado 1.1 del DB-SI 5 exige una anchura mínima libre de 3,5 metros y una altura mínima libre o gálibo de 4,5 metros.'
+            },
+            {
+                id: 'cbp_24',
+                block: 'Construcción y CTE DB-SI',
+                text: 'En la clasificación europea de resistencia al fuego (Euroclases) recogida en el CTE DB-SI, ¿qué representan las siglas REI 120 en un elemento constructivo compartimentador?',
+                options: [
+                    'Reacción al fuego, Estabilidad e Inflamabilidad durante 120 segundos.',
+                    'Capacidad portante (R), Integridad al paso de llamas/gases (E) y Aislamiento térmico (I) durante 120 minutos.',
+                    'Resistencia estructural e Impermeabilidad durante 120 horas.',
+                    'Radiación emitida e Ignifugación clase 120.'
+                ],
+                correct: 1,
+                explanation: 'R = Capacidad portante, E = Integridad al paso de llamas y gases calientes, I = Aislamiento térmico, expresado en minutos (120 min).'
+            },
+            {
+                id: 'cbp_25',
+                block: 'Construcción y CTE DB-SI',
+                text: 'En apuntalamientos y apeos de emergencia en edificación, ¿cómo se denomina la viga o tablón horizontal que se coloca en la parte superior en contacto con el forjado o techo dañado?',
+                options: [
+                    'Durmiente o solera.',
+                    'Sopanda o carrera.',
+                    'Jabalcón.',
+                    'Cuña de apriete.'
+                ],
+                correct: 1,
+                explanation: 'La sopanda es el elemento horizontal superior que recoge la carga repartida del techo o viga dañada y la transmite a los puntales verticales; la pieza inferior sobre el suelo es el durmiente.'
+            },
+            {
+                id: 'cbp_26',
+                block: 'Construcción y CTE DB-SI',
+                text: 'Según el CTE DB-SI 4, ¿qué tipo de Boca de Incendio Equipada (BIE) se exige instalar en locales de riesgo especial alto en los que el riesgo se deba principalmente a materias combustibles sólidas?',
+                options: [
+                    'BIE de 25 mm con manguera semirrígida.',
+                    'BIE de 45 mm con manguera plana.',
+                    'Columna seca de 70 mm.',
+                    'Hidrante enterrado de 100 mm.'
+                ],
+                correct: 1,
+                explanation: 'La Tabla 1.1 del DB-SI 4 establece que en zonas de riesgo especial alto por combustibles sólidos se instalarán BIE de 45 mm (mientras que en la mayoría de usos generales se emplean BIE de 25 mm).'
+            },
+
+            // BLOQUE 6: Primeros Auxilios y Sanitaria (4 preguntas)
+            {
+                id: 'cbp_27',
+                block: 'Primeros Auxilios y Sanitaria',
+                text: 'Según las guías vigentes del European Resuscitation Council (ERC) para Soporte Vital Básico en adultos, ¿cuál es la relación compresiones torácicas / ventilaciones de rescate?',
+                options: [
+                    '15 compresiones : 2 ventilaciones.',
+                    '30 compresiones : 2 ventilaciones.',
+                    '30 compresiones : 1 ventilación.',
+                    '15 compresiones : 1 ventilación.'
+                ],
+                correct: 1,
+                explanation: 'En RCP básica de adultos la relación estándar es de 30 compresiones torácicas (a un ritmo de 100-120/min y 5-6 cm de profundidad) seguidas de 2 ventilaciones de rescate.'
+            },
+            {
+                id: 'cbp_28',
+                block: 'Primeros Auxilios y Sanitaria',
+                text: 'En la valoración inicial del paciente politraumatizado grave (algoritmo XABCDE), ¿qué significa la letra "X" antepuesta al ABCDE clásico?',
+                options: [
+                    'Radiografía portátil de tórax.',
+                    'Control de hemorragias exanguinantes (hemorragias externas masivas).',
+                    'Exploración neurológica pupilar.',
+                    'Extracción rápida del vehículo.'
+                ],
+                correct: 1,
+                explanation: 'El protocolo XABCDE prioriza con la "X" el control inmediato de hemorragias exanguinantes (presión directa, torniquete o agentes hemostáticos) antes incluso de asegurar la vía aérea (A).'
+            },
+            {
+                id: 'cbp_29',
+                block: 'Primeros Auxilios y Sanitaria',
+                text: 'Según la "Regla de los Nueves" de Wallace para estimar la Superficie Corporal Quemada (SCQ) en un adulto, ¿qué porcentaje representa cada extremidad superior completa?',
+                options: [
+                    '4,5%.',
+                    '9%.',
+                    '18%.',
+                    '1%.'
+                ],
+                correct: 1,
+                explanation: 'En la Regla de los 9 de Wallace para adultos: cabeza y cuello (9%), cada extremidad superior (9%), cara anterior tronco (18%), cara posterior tronco (18%), cada extremidad inferior (18%) y periné (1%).'
+            },
+            {
+                id: 'cbp_30',
+                block: 'Primeros Auxilios y Sanitaria',
+                text: 'En el triaje básico de incidentes con múltiples víctimas (método START), ¿qué etiqueta de color se asigna a un herido que no camina, respira tras abrir vía aérea con frecuencia > 30 rpm o relleno capilar > 2 segundos?',
+                options: [
+                    'Verde (Demorable / Leve).',
+                    'Amarilla (Urgente).',
+                    'Roja (Prioridad 1 / Inmediata).',
+                    'Negra (Fallecido / No recuperable).'
+                ],
+                correct: 2,
+                explanation: 'En el triaje START, cualquier alteración crítica en Respiración (>30 rpm), Perfusión (relleno capilar >2s o ausencia de pulso radial) o Estado Mental (no obedece órdenes sencillas) clasifica al paciente como ROJO (Prioridad 1).'
+            }
+        ];
+
+        const SYLLABUS_TOPICS = [
+            'Constitución Española de 1978 y Organización Territorial',
+            'Ley 39/2015 PACAP y Ley 40/2015 Régimen Jurídico Sector Público',
+            'Estatuto Básico del Empleado Público (TREBEP)',
+            'Ley 31/1995 de Prevención de Riesgos Laborales (LPRL)',
+            'Ley 17/2015 del Sistema Nacional de Protección Civil',
+            'Teoría del Fuego: Química y Física de la Combustión',
+            'Hidráulica Básica, Pérdidas de Carga y Bombas Centrífugas',
+            'CTE DB-SI (Seguridad en Caso de Incendio) y RIPCI',
+            'Vehículos Contra Incendios (UNE-EN 1846) y Herramientas',
+            'Equipos de Protección Individual (EPI) y ERA',
+            'Rescate en Altura, Excarcelación Vehicular y Espacios Confinados',
+            'Mercancías Peligrosas (ADR) e Intervención Riesgo Químico',
+            'Construcción, Patologías Estructurales y Apeos de Emergencia',
+            'Primeros Auxilios, Soporte Vital Básico y Triaje START'
+        ];
+
+        // =========================================================================
+        // 2. ESTADO GLOBAL Y PERSISTENCIA (localStorage con prefijo cbp_academy_)
+        // =========================================================================
+        let state = {
+            questions: [],
+            failedIds: [],
+            history: [],
+            completedTopics: [],
+            streak: 7
+        };
+
+        let currentExam = {
+            active: false,
+            title: '',
+            questions: [],
+            userAnswers: [],
+            flagged: [],
+            currentIndex: 0,
+            penaltyDivisor: 3,
+            instantFeedback: false,
+            timerSeconds: 0,
+            hasTimer: true,
+            timerInterval: null
+        };
+
+        let currentReviewFilter = 'ALL';
+
+        let pomoState = {
+            totalSeconds: 50 * 60,
+            secondsLeft: 50 * 60,
+            running: false,
+            interval: null,
+            label: 'Bloque Opositor'
+        };
+
+        function loadState() {
+            try {
+                const savedQuestions = localStorage.getItem('cbp_academy_questions');
+                const savedFailed = localStorage.getItem('cbp_academy_failed_ids');
+                const savedHistory = localStorage.getItem('cbp_academy_history');
+                const savedTopics = localStorage.getItem('cbp_academy_completed_topics');
+
+                state.questions = savedQuestions ? JSON.parse(savedQuestions) : [...DEFAULT_QUESTIONS];
+                state.failedIds = savedFailed ? JSON.parse(savedFailed) : ['cbp_2', 'cbp_7', 'cbp_22'];
+                state.history = savedHistory ? JSON.parse(savedHistory) : [
+                    { date: 'Hoy, 10:15', title: 'Simulacro Oficial CBP', score: 8.17, correct: 17, wrong: 2, blank: 1 },
+                    { date: 'Ayer, 19:00', title: 'Teoría del Fuego e Hidráulica', score: 8.89, correct: 5, wrong: 1, blank: 0 }
+                ];
+                state.completedTopics = savedTopics ? JSON.parse(savedTopics) : [0, 3, 5, 6, 7, 9];
+            } catch (e) {
+                console.error('Error cargando localStorage:', e);
+                state.questions = [...DEFAULT_QUESTIONS];
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('cbp_academy_questions', JSON.stringify(state.questions));
+                localStorage.setItem('cbp_academy_failed_ids', JSON.stringify(state.failedIds));
+                localStorage.setItem('cbp_academy_history', JSON.stringify(state.history));
+                localStorage.setItem('cbp_academy_completed_topics', JSON.stringify(state.completedTopics));
+            } catch (e) {
+                console.error('Error guardando localStorage:', e);
+            }
+        }
+
+        // =========================================================================
+        // 3. UTILIDADES UI (TOAST, SONIDO Y MODAL DE CONFIRMACIÓN)
+        // =========================================================================
+        function playAlertBeep() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, ctx.currentTime);
+                gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.35);
+            } catch (e) {}
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = type === 'error'
+                ? 'bg-red-950/95 border-red-500 text-red-100'
+                : type === 'warning'
+                ? 'bg-amber-950/95 border-amber-500 text-amber-100'
+                : 'bg-slate-900/95 border-red-500 text-white';
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-2xl text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0 ${colors}`;
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-red-400' : 'bg-orange-400'}"></span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function showConfirmModal(title, message, onConfirm) {
+            const modal = document.getElementById('confirm-modal');
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const okBtn = document.getElementById('confirm-ok-btn');
+            const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+            const cleanup = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                okBtn.onclick = null;
+                cancelBtn.onclick = null;
+            };
+
+            cancelBtn.onclick = cleanup;
+            okBtn.onclick = () => {
+                cleanup();
+                onConfirm();
+            };
+        }
+
+        // =========================================================================
+        // 4. NAVEGACIÓN ENTRE PESTAÑAS
+        // =========================================================================
+        function switchTab(tabId) {
+            const sections = ['dashboard', 'test-platform', 'question-bank', 'baremo', 'tools'];
+            sections.forEach(id => {
+                const el = document.getElementById(`tab-${id}`);
+                const btn = document.getElementById(`nav-${id}`);
+                if (el) el.classList.add('hidden');
+                if (btn) {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('text-slate-400');
+                }
+            });
+
+            const activeEl = document.getElementById(`tab-${tabId}`);
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeEl) activeEl.classList.remove('hidden');
+            if (activeBtn) {
+                activeBtn.classList.add('tab-active');
+                activeBtn.classList.remove('text-slate-400');
+            }
+
+            if (tabId === 'dashboard') updateDashboardUI();
+            if (tabId === 'test-platform') populateBlockSelectors();
+            if (tabId === 'question-bank') {
+                populateBlockSelectors();
+                renderQuestionBankList();
+            }
+            if (tabId === 'baremo') calculatePhysicalScore();
+            if (tabId === 'tools') {
+                calculateHydraulics();
+                renderSyllabusChecklist();
+            }
+        }
+
+        // =========================================================================
+        // 5. DASHBOARD Y BLOQUES TEMÁTICOS
+        // =========================================================================
+        function getUniqueBlocks() {
+            const blocksMap = {};
+            state.questions.forEach(q => {
+                if (!blocksMap[q.block]) {
+                    blocksMap[q.block] = { total: 0, failed: 0 };
+                }
+                blocksMap[q.block].total++;
+                if (state.failedIds.includes(q.id)) {
+                    blocksMap[q.block].failed++;
+                }
+            });
+            return blocksMap;
+        }
+
+        function updateDashboardUI() {
+            document.getElementById('kpi-total-bank').textContent = state.questions.length;
+            document.getElementById('kpi-failed-questions').textContent = state.failedIds.length;
+            document.getElementById('config-failed-num').textContent = state.failedIds.length;
+
+            const badgeFailed = document.getElementById('badge-failed-count');
+            if (state.failedIds.length > 0) {
+                badgeFailed.textContent = state.failedIds.length;
+                badgeFailed.classList.remove('hidden');
+            } else {
+                badgeFailed.classList.add('hidden');
+            }
+
+            document.getElementById('kpi-tests-done').textContent = state.history.length;
+            if (state.history.length > 0) {
+                const avg = state.history.reduce((acc, item) => acc + item.score, 0) / state.history.length;
+                const totalQ = state.history.reduce((acc, item) => acc + (item.correct + item.wrong + item.blank), 0);
+                document.getElementById('kpi-avg-score').textContent = avg.toFixed(2);
+                document.getElementById('kpi-questions-answered').textContent = `(${totalQ} preg.)`;
+            } else {
+                document.getElementById('kpi-avg-score').textContent = '0.00';
+                document.getElementById('kpi-questions-answered').textContent = '(0 preg.)';
+            }
+
+            // Bloques temáticos en Dashboard con barra de dominio
+            const blocksMap = getUniqueBlocks();
+            const blocksGrid = document.getElementById('dashboard-blocks-grid');
+            blocksGrid.innerHTML = '';
+
+            Object.entries(blocksMap).forEach(([blockName, stats]) => {
+                const masteryPct = Math.max(0, Math.round(((stats.total - stats.failed) / stats.total) * 100));
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-red-500/50 transition flex flex-col justify-between gap-3 group';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <h3 class="text-sm font-bold text-white truncate group-hover:text-red-400 transition">${blockName}</h3>
+                            <span class="text-xs text-slate-400">${stats.total} preguntas</span>
+                        </div>
+                        <button onclick="startBlockTest('${blockName.replace(/'/g, "\\'")}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-800 group-hover:bg-red-600 text-slate-200 group-hover:text-white text-xs font-semibold transition">
+                            Practicar
+                        </button>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                            <span>Dominio del bloque</span>
+                            <span class="text-slate-200 font-semibold">${masteryPct}%</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-1.5">
+                            <div class="bg-gradient-to-r from-red-500 to-orange-500 h-1.5 rounded-full" style="width: ${masteryPct}%"></div>
+                        </div>
+                    </div>
+                `;
+                blocksGrid.appendChild(card);
+            });
+
+            // Historial reciente
+            const historyList = document.getElementById('recent-history-list');
+            historyList.innerHTML = '';
+            if (state.history.length === 0) {
+                historyList.innerHTML = '<p class="text-xs text-slate-500 text-center py-8">Aún no has completado ningún simulacro.</p>';
+            } else {
+                state.history.slice(0, 8).forEach(item => {
+                    const isPass = item.score >= 5;
+                    const div = document.createElement('div');
+                    div.className = 'p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-3';
+                    div.innerHTML = `
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-white truncate">${item.title}</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">${item.date} • ${item.correct}A / ${item.wrong}F / ${item.blank}B</div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg font-mono text-sm font-extrabold ${isPass ? 'bg-emerald-500/15 text-emerald-400' : 'bg-red-500/15 text-red-400'}">
+                            ${item.score.toFixed(2)}
+                        </span>
+                    `;
+                    historyList.appendChild(div);
+                });
+            }
+
+            // Progreso del temario en barra lateral
+            const pct = Math.round((state.completedTopics.length / SYLLABUS_TOPICS.length) * 100);
+            document.getElementById('sidebar-progress-bar').style.width = `${pct}%`;
+            document.getElementById('sidebar-progress-text').textContent = `${pct}%`;
+        }
+
+        // =========================================================================
+        // 6. MOTOR DE TEST Y SIMULACROS (CON ATAJOS DE TECLADO)
+        // =========================================================================
+        let selectedTestMode = 'block';
+
+        function populateBlockSelectors() {
+            const blocks = Object.keys(getUniqueBlocks());
+            const testSelect = document.getElementById('test-block-select');
+            const bankFilter = document.getElementById('bank-filter-block');
+            const datalist = document.getElementById('blocks-datalist');
+
+            const currentTestVal = testSelect.value;
+            testSelect.innerHTML = '<option value="ALL">Todos los bloques (Temario Completo)</option>';
+            bankFilter.innerHTML = '<option value="ALL">Todos los bloques</option>';
+            datalist.innerHTML = '';
+
+            blocks.forEach(b => {
+                testSelect.innerHTML += `<option value="${b}">${b}</option>`;
+                bankFilter.innerHTML += `<option value="${b}">${b}</option>`;
+                datalist.innerHTML += `<option value="${b}">`;
+            });
+
+            if (blocks.includes(currentTestVal)) testSelect.value = currentTestVal;
+            document.getElementById('config-failed-num').textContent = state.failedIds.length;
+        }
+
+        function selectTestMode(mode) {
+            selectedTestMode = mode;
+            document.querySelectorAll('.test-mode-btn').forEach(btn => {
+                btn.classList.remove('border-2', 'border-red-500', 'bg-red-500/10');
+                btn.classList.add('border', 'border-slate-700', 'bg-slate-850');
+            });
+            const activeBtn = document.getElementById(`mode-btn-${mode}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('border', 'border-slate-700', 'bg-slate-850');
+                activeBtn.classList.add('border-2', 'border-red-500', 'bg-red-500/10');
+            }
+
+            const blockContainer = document.getElementById('block-selector-container');
+            if (mode === 'block') {
+                blockContainer.classList.remove('hidden');
+            } else {
+                blockContainer.classList.add('hidden');
+            }
+        }
+
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function startQuickSimulacro() {
+            switchTab('test-platform');
+            selectTestMode('simulacro');
+            document.getElementById('test-num-questions').value = '20';
+            launchConfiguredTest();
+        }
+
+        function startBlockTest(blockName) {
+            switchTab('test-platform');
+            selectTestMode('block');
+            populateBlockSelectors();
+            document.getElementById('test-block-select').value = blockName;
+            launchConfiguredTest();
+        }
+
+        function startFailedTest() {
+            if (state.failedIds.length === 0) {
+                showToast('¡Enhorabuena! No tienes preguntas falladas pendientes.', 'success');
+                return;
+            }
+            switchTab('test-platform');
+            selectTestMode('failed');
+            launchConfiguredTest();
+        }
+
+        function launchConfiguredTest() {
+            let pool = [];
+            let examTitle = 'Simulacro Oficial CBP';
+
+            if (selectedTestMode === 'block') {
+                const chosenBlock = document.getElementById('test-block-select').value;
+                if (chosenBlock === 'ALL') {
+                    pool = [...state.questions];
+                    examTitle = 'Test Temario Completo';
+                } else {
+                    pool = state.questions.filter(q => q.block === chosenBlock);
+                    examTitle = chosenBlock;
+                }
+            } else if (selectedTestMode === 'simulacro') {
+                pool = [...state.questions];
+                examTitle = 'Simulacro Oficial CBP';
+            } else if (selectedTestMode === 'failed') {
+                pool = state.questions.filter(q => state.failedIds.includes(q.id));
+                examTitle = 'Repaso Banco de Fallos';
+            }
+
+            if (pool.length === 0) {
+                showToast('No hay preguntas disponibles para esta selección.', 'error');
+                return;
+            }
+
+            const numVal = document.getElementById('test-num-questions').value;
+            const requestedCount = numVal === 'ALL' ? pool.length : parseInt(numVal, 10);
+            const finalQuestions = shuffleArray(pool).slice(0, Math.min(requestedCount, pool.length));
+
+            const penalty = parseInt(document.getElementById('test-penalty').value, 10);
+            const timePerQ = parseInt(document.getElementById('test-time-per-q').value, 10);
+            const instantFeedback = document.getElementById('test-instant-feedback').checked;
+
+            clearInterval(currentExam.timerInterval);
+            currentExam = {
+                active: true,
+                title: examTitle,
+                questions: finalQuestions,
+                userAnswers: new Array(finalQuestions.length).fill(null),
+                flagged: new Array(finalQuestions.length).fill(false),
+                currentIndex: 0,
+                penaltyDivisor: penalty,
+                instantFeedback: instantFeedback,
+                timerSeconds: timePerQ > 0 ? finalQuestions.length * timePerQ : 0,
+                hasTimer: timePerQ > 0,
+                timerInterval: null
+            };
+
+            document.getElementById('test-config-view').classList.add('hidden');
+            document.getElementById('test-results-view').classList.add('hidden');
+            document.getElementById('test-active-view').classList.remove('hidden');
+
+            document.getElementById('active-test-badge').textContent = examTitle;
+            document.getElementById('active-q-total').textContent = finalQuestions.length;
+
+            const timerDisplay = document.getElementById('test-timer-display');
+            if (currentExam.hasTimer) {
+                updateTimerDisplay();
+                currentExam.timerInterval = setInterval(() => {
+                    currentExam.timerSeconds--;
+                    updateTimerDisplay();
+                    if (currentExam.timerSeconds <= 0) {
+                        clearInterval(currentExam.timerInterval);
+                        playAlertBeep();
+                        showToast('¡Tiempo agotado! Corrigiendo examen...', 'warning');
+                        finishAndGradeTest();
+                    }
+                }, 1000);
+            } else {
+                timerDisplay.textContent = 'Sin límite';
+            }
+
+            renderQuestionGridNav();
+            renderCurrentQuestion();
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(currentExam.timerSeconds / 60);
+            const secs = currentExam.timerSeconds % 60;
+            const display = document.getElementById('test-timer-display');
+            display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            if (currentExam.timerSeconds <= 30) {
+                display.classList.add('text-red-400');
+            } else {
+                display.classList.remove('text-red-400');
+            }
+        }
+
+        function renderCurrentQuestion() {
+            const idx = currentExam.currentIndex;
+            const q = currentExam.questions[idx];
+            const userAns = currentExam.userAnswers[idx];
+
+            document.getElementById('active-q-current').textContent = idx + 1;
+            document.getElementById('active-q-block').textContent = q.block;
+            document.getElementById('active-q-text').textContent = `${idx + 1}. ${q.text}`;
+
+            // Barra de progreso
+            const progressPct = ((idx + 1) / currentExam.questions.length) * 100;
+            document.getElementById('active-exam-progress').style.width = `${progressPct}%`;
+
+            // Estado bandera duda
+            const flagBtn = document.getElementById('flag-btn');
+            if (currentExam.flagged[idx]) {
+                flagBtn.classList.add('bg-amber-500/20', 'text-amber-300', 'border', 'border-amber-500/40');
+                flagBtn.classList.remove('bg-slate-800', 'text-slate-300');
+            } else {
+                flagBtn.classList.remove('bg-amber-500/20', 'text-amber-300', 'border', 'border-amber-500/40');
+                flagBtn.classList.add('bg-slate-800', 'text-slate-300');
+            }
+
+            const optionsContainer = document.getElementById('active-q-options');
+            optionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((optText, optIdx) => {
+                const isSelected = userAns === optIdx;
+                let btnStyle = 'border-slate-700 bg-slate-900/90 hover:border-slate-500 text-slate-200';
+                let badgeStyle = 'bg-slate-800 text-slate-300';
+
+                if (currentExam.instantFeedback && userAns !== null) {
+                    if (optIdx === q.correct) {
+                        btnStyle = 'border-emerald-500 bg-emerald-500/15 text-white';
+                        badgeStyle = 'bg-emerald-500 text-white';
+                    } else if (isSelected && optIdx !== q.correct) {
+                        btnStyle = 'border-red-500 bg-red-500/15 text-white';
+                        badgeStyle = 'bg-red-500 text-white';
+                    }
+                } else if (isSelected) {
+                    btnStyle = 'border-red-500 bg-red-500/15 text-white shadow-md shadow-red-500/10';
+                    badgeStyle = 'bg-red-600 text-white';
+                }
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectAnswer(optIdx);
+                btn.className = `w-full text-left p-4 rounded-xl border transition flex items-start gap-3.5 ${btnStyle}`;
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${badgeStyle}">${letters[optIdx]}</span>
+                    <span class="text-sm sm:text-base leading-snug">${optText}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            const expBox = document.getElementById('instant-explanation-box');
+            if (currentExam.instantFeedback && userAns !== null) {
+                expBox.classList.remove('hidden');
+                document.getElementById('instant-explanation-text').textContent = q.explanation || 'Sin explicación adicional registrada.';
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            document.getElementById('btn-prev-q').disabled = idx === 0;
+            const nextBtn = document.getElementById('btn-next-q');
+            if (idx === currentExam.questions.length - 1) {
+                nextBtn.textContent = 'Finalizar y Corregir ✓';
+            } else {
+                nextBtn.textContent = 'Siguiente →';
+            }
+
+            renderQuestionGridNav();
+        }
+
+        function selectAnswer(optIdx) {
+            const idx = currentExam.currentIndex;
+            if (!currentExam.instantFeedback && currentExam.userAnswers[idx] === optIdx) {
+                currentExam.userAnswers[idx] = null;
+            } else {
+                currentExam.userAnswers[idx] = optIdx;
+            }
+            renderCurrentQuestion();
+        }
+
+        function clearCurrentAnswer() {
+            currentExam.userAnswers[currentExam.currentIndex] = null;
+            renderCurrentQuestion();
+        }
+
+        function toggleFlagQuestion() {
+            const idx = currentExam.currentIndex;
+            currentExam.flagged[idx] = !currentExam.flagged[idx];
+            renderCurrentQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentExam.currentIndex > 0) {
+                currentExam.currentIndex--;
+                renderCurrentQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentExam.currentIndex < currentExam.questions.length - 1) {
+                currentExam.currentIndex++;
+                renderCurrentQuestion();
+            } else {
+                confirmFinishTest();
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            currentExam.currentIndex = idx;
+            renderCurrentQuestion();
+        }
+
+        function renderQuestionGridNav() {
+            const grid = document.getElementById('question-grid-nav');
+            grid.innerHTML = '';
+
+            currentExam.questions.forEach((_, idx) => {
+                const isCurrent = idx === currentExam.currentIndex;
+                const isAnswered = currentExam.userAnswers[idx] !== null;
+                const isFlagged = currentExam.flagged[idx];
+
+                let style = 'bg-slate-800 border-slate-700 text-slate-300';
+                if (isFlagged) {
+                    style = 'bg-amber-500/25 border-amber-400 text-amber-200';
+                } else if (isAnswered) {
+                    style = 'bg-red-600 border-red-500 text-white';
+                }
+
+                if (isCurrent) {
+                    style += ' ring-2 ring-white ring-offset-2 ring-offset-slate-900';
+                }
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => jumpToQuestion(idx);
+                btn.className = `h-9 rounded-lg border text-xs font-bold transition ${style}`;
+                btn.textContent = idx + 1;
+                grid.appendChild(btn);
+            });
+        }
+
+        // Atajos de teclado durante examen activo
+        document.addEventListener('keydown', (e) => {
+            if (!currentExam.active) return;
+            if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+            const key = e.key.toUpperCase();
+            if (key === '1' || key === 'A') selectAnswer(0);
+            else if (key === '2' || key === 'B') selectAnswer(1);
+            else if (key === '3' || key === 'C') selectAnswer(2);
+            else if (key === '4' || key === 'D') selectAnswer(3);
+            else if (e.key === 'ArrowRight') nextQuestion();
+            else if (e.key === 'ArrowLeft') prevQuestion();
+        });
+
+        function confirmFinishTest() {
+            const unanswered = currentExam.userAnswers.filter(a => a === null).length;
+            const msg = unanswered > 0
+                ? `Tienes ${unanswered} pregunta(s) en blanco (no penalizan). ¿Deseas finalizar y corregir el examen ahora?`
+                : 'Has respondido todas las preguntas. ¿Deseas finalizar y ver tu nota oficial?';
+
+            showConfirmModal('Finalizar Examen', msg, () => {
+                finishAndGradeTest();
+            });
+        }
+
+        function finishAndGradeTest() {
+            clearInterval(currentExam.timerInterval);
+            currentExam.active = false;
+
+            let correct = 0;
+            let wrong = 0;
+            let blank = 0;
+
+            currentExam.questions.forEach((q, idx) => {
+                const ans = currentExam.userAnswers[idx];
+                if (ans === null) {
+                    blank++;
+                } else if (ans === q.correct) {
+                    correct++;
+                    state.failedIds = state.failedIds.filter(id => id !== q.id);
+                } else {
+                    wrong++;
+                    if (!state.failedIds.includes(q.id)) {
+                        state.failedIds.push(q.id);
+                    }
+                }
+            });
+
+            const total = currentExam.questions.length;
+            const penaltyQuestions = currentExam.penaltyDivisor > 0 ? (wrong / currentExam.penaltyDivisor) : 0;
+            const penaltyScore = (penaltyQuestions / total) * 10;
+            let rawScore = ((correct - penaltyQuestions) / total) * 10;
+            const finalScore = Math.max(0, rawScore);
+
+            const now = new Date();
+            const timeStr = `Hoy, ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            state.history.unshift({
+                date: timeStr,
+                title: currentExam.title,
+                score: finalScore,
+                correct,
+                wrong,
+                blank
+            });
+
+            saveState();
+
+            document.getElementById('test-active-view').classList.add('hidden');
+            document.getElementById('test-results-view').classList.remove('hidden');
+
+            document.getElementById('result-final-score').textContent = finalScore.toFixed(2);
+            document.getElementById('result-correct').textContent = correct;
+            document.getElementById('result-wrong').textContent = wrong;
+            document.getElementById('result-blank').textContent = blank;
+            document.getElementById('result-penalty-breakdown').textContent =
+                `Desglose: +${((correct / total) * 10).toFixed(2)} pts aciertos | -${penaltyScore.toFixed(2)} pts penalización (${wrong} fallos) | ${blank} en blanco`;
+
+            const badge = document.getElementById('result-status-badge');
+            if (finalScore >= 5) {
+                badge.textContent = 'APTO EN TEÓRICO (≥ 5.00)';
+                badge.className = 'inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2 bg-emerald-500/20 text-emerald-400';
+            } else {
+                badge.textContent = 'NO APTO (< 5.00) • REPASAR FALLOS';
+                badge.className = 'inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2 bg-red-500/20 text-red-400';
+            }
+
+            setReviewFilter('ALL');
+            updateDashboardUI();
+        }
+
+        function setReviewFilter(filterType) {
+            currentReviewFilter = filterType;
+            document.querySelectorAll('.rev-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-red-600', 'text-white');
+                btn.classList.add('text-slate-400');
+            });
+            const activeBtn = document.getElementById(`rev-filter-${filterType}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-red-600', 'text-white');
+                activeBtn.classList.remove('text-slate-400');
+            }
+            renderResultsReview();
+        }
+
+        function renderResultsReview() {
+            const container = document.getElementById('results-review-list');
+            container.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            let shownCount = 0;
+
+            currentExam.questions.forEach((q, idx) => {
+                const userAns = currentExam.userAnswers[idx];
+                const isCorrect = userAns === q.correct;
+                const isBlank = userAns === null;
+                const isFlagged = currentExam.flagged[idx];
+
+                if (currentReviewFilter === 'WRONG' && (isCorrect || isBlank)) return;
+                if (currentReviewFilter === 'CORRECT' && !isCorrect) return;
+                if (currentReviewFilter === 'FLAGGED' && !isFlagged) return;
+
+                shownCount++;
+
+                let statusBadge = isBlank
+                    ? '<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-800 text-slate-300">En blanco</span>'
+                    : isCorrect
+                    ? '<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-500/20 text-emerald-400">Acierto (+1)</span>'
+                    : '<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-red-500/20 text-red-400">Fallo</span>';
+
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-2xl p-5 space-y-3';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-orange-400">${q.block} ${isFlagged ? '• 🚩 Dudosa' : ''}</span>
+                        ${statusBadge}
+                    </div>
+                    <p class="text-sm sm:text-base font-bold text-white">${idx + 1}. ${q.text}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                        ${q.options.map((opt, oIdx) => {
+                            let optClass = 'bg-slate-900 border-slate-800 text-slate-400';
+                            if (oIdx === q.correct) optClass = 'bg-emerald-500/15 border-emerald-500/50 text-emerald-300 font-semibold';
+                            else if (oIdx === userAns && !isCorrect) optClass = 'bg-red-500/15 border-red-500/50 text-red-300 line-through';
+                            return `<div class="p-2.5 rounded-lg border ${optClass}"><strong>${letters[oIdx]})</strong> ${opt}</div>`;
+                        }).join('')}
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-300">
+                        <strong class="text-orange-400">Explicación:</strong> ${q.explanation || 'Respuesta verificada según temario oficial.'}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            if (shownCount === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">No hay preguntas en esta categoría de filtro.</p>';
+            }
+        }
+
+        function resetToTestConfig() {
+            document.getElementById('test-results-view').classList.add('hidden');
+            document.getElementById('test-active-view').classList.add('hidden');
+            document.getElementById('test-config-view').classList.remove('hidden');
+            populateBlockSelectors();
+        }
+
+        // =========================================================================
+        // 7. GESTOR E IMPORTADOR DE PREGUNTAS
+        // =========================================================================
+        function handleAddSingleQuestion(e) {
+            e.preventDefault();
+            const block = document.getElementById('new-q-block').value.trim();
+            const text = document.getElementById('new-q-text').value.trim();
+            const opt0 = document.getElementById('new-q-opt0').value.trim();
+            const opt1 = document.getElementById('new-q-opt1').value.trim();
+            const opt2 = document.getElementById('new-q-opt2').value.trim();
+            const opt3 = document.getElementById('new-q-opt3').value.trim();
+            const correct = parseInt(document.getElementById('new-q-correct').value, 10);
+            const explanation = document.getElementById('new-q-explanation').value.trim();
+
+            const newQ = {
+                id: 'cbp_custom_' + Date.now(),
+                block,
+                text,
+                options: [opt0, opt1, opt2, opt3],
+                correct,
+                explanation: explanation || 'Pregunta añadida por el opositor.'
+            };
+
+            state.questions.unshift(newQ);
+            saveState();
+            e.target.reset();
+            populateBlockSelectors();
+            renderQuestionBankList();
+            updateDashboardUI();
+            showToast('Pregunta guardada en CBP ACADEMY.');
+        }
+
+        function handleBulkImport() {
+            const raw = document.getElementById('bulk-import-input').value.trim();
+            if (!raw) {
+                showToast('Introduce preguntas en formato JSON o texto separado por |.', 'warning');
+                return;
+            }
+
+            let importedCount = 0;
+
+            if (raw.startsWith('[') || raw.startsWith('{')) {
+                try {
+                    const parsed = JSON.parse(raw);
+                    const arr = Array.isArray(parsed) ? parsed : [parsed];
+                    arr.forEach((item, index) => {
+                        if (item.text && Array.isArray(item.options) && item.options.length === 4) {
+                            let corr = Number(item.correct);
+                            if (corr >= 1 && corr <= 4 && item.oneBased) corr -= 1;
+                            state.questions.unshift({
+                                id: 'cbp_imp_' + Date.now() + '_' + index,
+                                block: item.block || 'General',
+                                text: item.text,
+                                options: item.options,
+                                correct: Math.max(0, Math.min(3, corr || 0)),
+                                explanation: item.explanation || ''
+                            });
+                            importedCount++;
+                        }
+                    });
+                } catch (err) {
+                    showToast('Error de sintaxis JSON. Revisa comillas y corchetes.', 'error');
+                    return;
+                }
+            } else {
+                const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+                const mapIndex = { '1': 0, '2': 1, '3': 2, '4': 3, 'A': 0, 'B': 1, 'C': 2, 'D': 3 };
+
+                lines.forEach((line, index) => {
+                    const parts = line.split('|').map(p => p.trim());
+                    if (parts.length >= 7) {
+                        const rawKey = parts[6].toUpperCase();
+                        const correctIdx = mapIndex[rawKey] !== undefined ? mapIndex[rawKey] : 0;
+                        state.questions.unshift({
+                            id: 'cbp_imp_' + Date.now() + '_' + index,
+                            block: parts[0] || 'General',
+                            text: parts[1],
+                            options: [parts[2], parts[3], parts[4], parts[5]],
+                            correct: correctIdx,
+                            explanation: parts[7] || ''
+                        });
+                        importedCount++;
+                    }
+                });
+            }
+
+            if (importedCount > 0) {
+                saveState();
+                document.getElementById('bulk-import-input').value = '';
+                populateBlockSelectors();
+                renderQuestionBankList();
+                updateDashboardUI();
+                showToast(`¡Se han importado ${importedCount} preguntas correctamente!`);
+            } else {
+                showToast('Formato no válido. Revisa las instrucciones o carga el ejemplo.', 'error');
+            }
+        }
+
+        function loadSampleBulkFormat() {
+            const sample = `Teoría del Fuego e Hidráulica | ¿Cuántos pascales equivalen exactamente a 1 bar? | 1.000 Pa | 10.000 Pa | 100.000 Pa | 1.000.000 Pa | 3 | 1 bar equivale exactamente a 100.000 Pascales (100 kPa).
+Construcción y CTE DB-SI | ¿Cuál es la resistencia al fuego mínima exigida a la estructura principal de un edificio de uso Residencial Vivienda con altura de evacuación de 20 metros? | R 30 | R 60 | R 90 | R 120 | 3 | Según Tabla 3.1 del CTE DB-SI 6, para altura de evacuación entre 15m y 28m en uso Residencial Vivienda se exige R 90.`;
+            document.getElementById('bulk-import-input').value = sample;
+        }
+
+        function exportQuestionsJSON() {
+            const dataStr = JSON.stringify(state.questions, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'cbp_academy_banco_preguntas.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Copia de seguridad descargada en JSON.');
+        }
+
+        function confirmResetDefaultBank() {
+            showConfirmModal('Restaurar Banco Base', '¿Deseas restaurar las 30 preguntas oficiales por defecto de CBP ACADEMY? Se reemplazarán las preguntas personalizadas.', () => {
+                state.questions = [...DEFAULT_QUESTIONS];
+                saveState();
+                populateBlockSelectors();
+                renderQuestionBankList();
+                updateDashboardUI();
+                showToast('Banco base de 30 preguntas restaurado.');
+            });
+        }
+
+        function deleteQuestion(id) {
+            showConfirmModal('Eliminar Pregunta', '¿Seguro que deseas eliminar esta pregunta de la base de datos?', () => {
+                state.questions = state.questions.filter(q => q.id !== id);
+                state.failedIds = state.failedIds.filter(fId => fId !== id);
+                saveState();
+                populateBlockSelectors();
+                renderQuestionBankList();
+                updateDashboardUI();
+                showToast('Pregunta eliminada.');
+            });
+        }
+
+        function renderQuestionBankList() {
+            const filterBlock = document.getElementById('bank-filter-block').value;
+            const search = document.getElementById('bank-search-input').value.toLowerCase();
+            const listEl = document.getElementById('bank-questions-list');
+
+            const filtered = state.questions.filter(q => {
+                const matchesBlock = filterBlock === 'ALL' || q.block === filterBlock;
+                const matchesText = q.text.toLowerCase().includes(search) || q.block.toLowerCase().includes(search);
+                return matchesBlock && matchesText;
+            });
+
+            document.getElementById('bank-count-label').textContent = filtered.length;
+            listEl.innerHTML = '';
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = '<p class="text-xs text-slate-500 text-center py-6">No hay preguntas que coincidan con el filtro.</p>';
+                return;
+            }
+
+            const letters = ['A', 'B', 'C', 'D'];
+            filtered.forEach(q => {
+                const div = document.createElement('div');
+                div.className = 'p-4 rounded-xl bg-slate-900/90 border border-slate-800 flex items-start justify-between gap-4';
+                div.innerHTML = `
+                    <div class="space-y-1.5 min-w-0">
+                        <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded bg-red-500/15 text-red-400">${q.block}</span>
+                        <p class="text-sm font-semibold text-white">${q.text}</p>
+                        <p class="text-xs text-emerald-400">Correcta (${letters[q.correct]}): ${q.options[q.correct]}</p>
+                    </div>
+                    <button onclick="deleteQuestion('${q.id}')" title="Eliminar pregunta" class="p-2 rounded-lg text-slate-500 hover:text-red-400 hover:bg-red-500/10 transition shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    </button>
+                `;
+                listEl.appendChild(div);
+            });
+        }
+
+        // =========================================================================
+        // 8. CALCULADORA DE PRUEBAS FÍSICAS Y BAREMO (50% TEÓRICO / 40% FÍSICAS / 10% MÉRITOS)
+        // =========================================================================
+        function clampScore(val) {
+            return Math.max(0, Math.min(10, val));
+        }
+
+        function sync1000mFromSlider(totalSec) {
+            const s = parseInt(totalSec, 10);
+            document.getElementById('input-1000m-min').value = Math.floor(s / 60);
+            document.getElementById('input-1000m-sec').value = s % 60;
+            calculatePhysicalScore();
+        }
+
+        function sync1000mFromInputs() {
+            const m = parseInt(document.getElementById('input-1000m-min').value, 10) || 0;
+            const s = parseInt(document.getElementById('input-1000m-sec').value, 10) || 0;
+            document.getElementById('slider-1000m').value = m * 60 + s;
+            calculatePhysicalScore();
+        }
+
+        function syncSwimFromSlider(totalSec) {
+            const s = parseInt(totalSec, 10);
+            document.getElementById('input-swim-min').value = Math.floor(s / 60);
+            document.getElementById('input-swim-sec').value = s % 60;
+            calculatePhysicalScore();
+        }
+
+        function syncSwimFromInputs() {
+            const m = parseInt(document.getElementById('input-swim-min').value, 10) || 0;
+            const s = parseInt(document.getElementById('input-swim-sec').value, 10) || 0;
+            document.getElementById('slider-swim').value = m * 60 + s;
+            calculatePhysicalScore();
+        }
+
+        function calculatePhysicalScore() {
+            // 1.000m (170s = 10pts, 215s = 5pts)
+            const m1000 = parseInt(document.getElementById('input-1000m-min').value, 10) || 0;
+            const s1000 = parseInt(document.getElementById('input-1000m-sec').value, 10) || 0;
+            const total1000 = m1000 * 60 + s1000;
+            const score1000 = clampScore(10 - ((total1000 - 170) / 45) * 5);
+            document.getElementById('score-1000m').textContent = `${score1000.toFixed(1)} pts`;
+
+            // 100m (11.4s = 10pts, 13.4s = 5pts)
+            const t100 = parseFloat(document.getElementById('input-100m').value) || 13.4;
+            const score100 = clampScore(10 - ((t100 - 11.4) / 2.0) * 5);
+            document.getElementById('score-100m').textContent = `${score100.toFixed(1)} pts`;
+
+            // Dominadas (22 = 10pts, 12 = 5pts)
+            const pullups = parseInt(document.getElementById('input-pullups').value, 10) || 0;
+            const scorePullups = clampScore(5 + ((pullups - 12) / 10) * 5);
+            document.getElementById('score-pullups').textContent = `${scorePullups.toFixed(1)} pts`;
+
+            // Cuerda 6m (5.2s = 10pts, 8.5s = 5pts)
+            const rope = parseFloat(document.getElementById('input-rope').value) || 8.5;
+            const scoreRope = clampScore(10 - ((rope - 5.2) / 3.3) * 5);
+            document.getElementById('score-rope').textContent = `${scoreRope.toFixed(1)} pts`;
+
+            // Press banca (40 = 10pts, 22 = 5pts)
+            const bench = parseInt(document.getElementById('input-bench').value, 10) || 0;
+            const scoreBench = clampScore(5 + ((bench - 22) / 18) * 5);
+            document.getElementById('score-bench').textContent = `${scoreBench.toFixed(1)} pts`;
+
+            // Natación 100m (64s = 10pts, 88s = 5pts)
+            const mSwim = parseInt(document.getElementById('input-swim-min').value, 10) || 0;
+            const sSwim = parseInt(document.getElementById('input-swim-sec').value, 10) || 0;
+            const totalSwim = mSwim * 60 + sSwim;
+            const scoreSwim = clampScore(10 - ((totalSwim - 64) / 24) * 5);
+            document.getElementById('score-swim').textContent = `${scoreSwim.toFixed(1)} pts`;
+
+            const physicalAvg = (score1000 + score100 + scorePullups + scoreRope + scoreBench + scoreSwim) / 6;
+            document.getElementById('total-physical-avg').textContent = physicalAvg.toFixed(2);
+
+            calculateFinalOppositionScore(physicalAvg);
+        }
+
+        function calculateFinalOppositionScore(physicalAvgOverride) {
+            const physAvg = physicalAvgOverride !== undefined
+                ? physicalAvgOverride
+                : parseFloat(document.getElementById('total-physical-avg').textContent) || 0;
+            const theory = parseFloat(document.getElementById('input-theory-score').value) || 0;
+            const merits = parseFloat(document.getElementById('input-merits-score').value) || 0;
+
+            // 50% Teórico + 40% Físicas + 10% Méritos
+            const finalTotal = (theory * 0.50) + (physAvg * 0.40) + (merits * 0.10);
+            document.getElementById('final-opposition-score').textContent = finalTotal.toFixed(2);
+        }
+
+        function useDashboardAvgInBaremo() {
+            if (state.history.length === 0) {
+                showToast('Completa algún test primero para calcular tu media.', 'warning');
+                return;
+            }
+            const avg = state.history.reduce((acc, item) => acc + item.score, 0) / state.history.length;
+            document.getElementById('input-theory-score').value = avg.toFixed(2);
+            calculateFinalOppositionScore();
+            showToast(`Nota teórica sincronizada a ${avg.toFixed(2)}.`);
+        }
+
+        // =========================================================================
+        // 9. HERRAMIENTAS: POMODORO CON ANILLO, HIDRÁULICA Y TEMARIO
+        // =========================================================================
+        const RING_CIRCUMFERENCE = 2 * Math.PI * 52; // ~326.72
+
+        function setPomodoroMode(mins, label) {
+            clearInterval(pomoState.interval);
+            pomoState.running = false;
+            pomoState.totalSeconds = mins * 60;
+            pomoState.secondsLeft = mins * 60;
+            pomoState.label = label;
+
+            document.getElementById('pomo-status-label').textContent = label;
+            document.getElementById('pomo-start-btn').textContent = 'Iniciar Sesión';
+            updatePomodoroDisplay();
+
+            [50, 25, 10].forEach(m => {
+                const btn = document.getElementById(`pomo-btn-${m}`);
+                if (m === mins) {
+                    btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-red-600 text-white transition';
+                } else {
+                    btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+                }
+            });
+        }
+
+        function updatePomodoroDisplay() {
+            const m = Math.floor(pomoState.secondsLeft / 60);
+            const s = pomoState.secondsLeft % 60;
+            document.getElementById('pomo-display').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+
+            const circle = document.getElementById('pomo-ring-circle');
+            const ratio = pomoState.secondsLeft / pomoState.totalSeconds;
+            circle.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - ratio);
+        }
+
+        function togglePomodoro() {
+            const btn = document.getElementById('pomo-start-btn');
+            if (pomoState.running) {
+                clearInterval(pomoState.interval);
+                pomoState.running = false;
+                btn.textContent = 'Reanudar';
+            } else {
+                pomoState.running = true;
+                btn.textContent = 'Pausar';
+                pomoState.interval = setInterval(() => {
+                    pomoState.secondsLeft--;
+                    updatePomodoroDisplay();
+                    if (pomoState.secondsLeft <= 0) {
+                        clearInterval(pomoState.interval);
+                        pomoState.running = false;
+                        btn.textContent = 'Iniciar Sesión';
+                        playAlertBeep();
+                        showToast(`¡Sesión "${pomoState.label}" completada!`);
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetPomodoro() {
+            setPomodoroMode(pomoState.totalSeconds / 60, pomoState.label);
+        }
+
+        function calculateHydraulics() {
+            const diameter = parseInt(document.getElementById('hydro-diameter').value, 10);
+            const length = parseFloat(document.getElementById('hydro-length').value) || 0;
+            const flow = parseFloat(document.getElementById('hydro-flow').value) || 0;
+            const height = parseFloat(document.getElementById('hydro-height').value) || 0;
+            const nozzle = parseFloat(document.getElementById('hydro-nozzle').value) || 0;
+
+            // Coeficientes prácticos de pérdida de carga por cada 100m según caudal (Q en cientos de L/min)
+            const kFactor = diameter === 25 ? 4.2 : diameter === 45 ? 0.35 : 0.045;
+            const qHundreds = flow / 100;
+            const frictionLossBar = kFactor * (qHundreds * qHundreds) * (length / 100);
+            const heightBar = height / 10;
+            const totalPumpBar = Math.max(0, frictionLossBar + heightBar + nozzle);
+
+            document.getElementById('hydro-res-loss').textContent = `${frictionLossBar.toFixed(2)} bar`;
+            document.getElementById('hydro-res-height').textContent = `${heightBar.toFixed(2)} bar`;
+            document.getElementById('hydro-res-pump').textContent = `${totalPumpBar.toFixed(2)} bar`;
+        }
+
+        function renderSyllabusChecklist() {
+            const container = document.getElementById('syllabus-checklist');
+            container.innerHTML = '';
+
+            SYLLABUS_TOPICS.forEach((topic, idx) => {
+                const isDone = state.completedTopics.includes(idx);
+                const label = document.createElement('label');
+                label.className = `p-3.5 rounded-xl border cursor-pointer transition flex items-center gap-3 ${
+                    isDone ? 'bg-red-500/10 border-red-500/40 text-white' : 'bg-slate-900/90 border-slate-800 text-slate-300 hover:border-slate-700'
+                }`;
+                label.innerHTML = `
+                    <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleSyllabusTopic(${idx})" class="w-4 h-4 rounded border-slate-700 bg-slate-900 text-red-500 focus:ring-red-500">
+                    <span class="text-xs font-medium leading-snug">${topic}</span>
+                `;
+                container.appendChild(label);
+            });
+
+            const pct = Math.round((state.completedTopics.length / SYLLABUS_TOPICS.length) * 100);
+            document.getElementById('syllabus-pct-badge').textContent = `${pct}% Completado`;
+        }
+
+        function toggleSyllabusTopic(idx) {
+            if (state.completedTopics.includes(idx)) {
+                state.completedTopics = state.completedTopics.filter(i => i !== idx);
+            } else {
+                state.completedTopics.push(idx);
+            }
+            saveState();
+            renderSyllabusChecklist();
+            updateDashboardUI();
+        }
+
+        // =========================================================================
+        // 10. INICIALIZACIÓN AL CARGAR LA PÁGINA
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            populateBlockSelectors();
+            updateDashboardUI();
+            calculatePhysicalScore();
+            calculateHydraulics();
+            renderSyllabusChecklist();
+        });
+    </script>
+</body>
+</html>
